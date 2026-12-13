@@ -140,6 +140,10 @@ function tambahBarisBeras() {
   `;
 
   daftarBeras.appendChild(baris);
+  
+  const inputs = document.querySelectorAll(".nama-beras");
+  
+  inputs[inputs.length - 1].focus();
 
   updateJumlahJenis();
 }
@@ -685,7 +689,7 @@ function tampilkanDetailRiwayat(id) {
         const baris = daftarBeras.lastElementChild;
         
         baris.querySelector(".nama-beras").value = beras.nama;
-        baris.querySelector(".harga-beras").value = beras.harga;
+        baris.querySelector(".harga-beras").value = formatRupiah(beras.harga);
         baris.querySelector(".jumlah-beras").value = beras.jumlah;
       });
   
@@ -719,7 +723,7 @@ function tampilkanDetailRiwayat(id) {
         const baris = daftarBeras.lastElementChild;
         
         baris.querySelector(".nama-beras").value = beras.nama;
-        baris.querySelector(".harga-beras").value = beras.harga;
+        baris.querySelector(".harga-beras").value = formatRupiah(beras.harga);
         baris.querySelector(".jumlah-beras").value = beras.jumlah;
       });
       
@@ -1267,7 +1271,7 @@ btnBagikanAplikasi.addEventListener("click", async function() {
   menuDropdown.classList.remove("aktif");
 
   const dataBagikan = {
-    title: "MixBers",
+    title: "App MixBers",
     text: "Coba aplikasi MixBers! Aplikasi praktis untuk menghitung modal beras mudah dan praktis.",
     url: window.location.href
   };

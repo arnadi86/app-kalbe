@@ -740,7 +740,7 @@ button {
 }
 
 .alert-card .alert-pesan-box {
-  max-height: calc(100dvh - 300px);
+  max-height: calc(100dvh - 400px);
   position: relative;
   overflow-y: auto;
 }
