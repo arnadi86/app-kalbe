@@ -156,6 +156,45 @@ function formatRupiah(angka) {
   }).format(angka);
 }
 
+// Format angka
+function formatAngka(angka) {
+  const nilai = String(angka).replace(/\D/g, "");
+  
+  if (!nilai) return "";
+  
+  return new Intl.NumberFormat("id-ID").format(Number(nilai));
+}
+
+daftarBeras.addEventListener("input", function(e) {
+  
+  if (!e.target.classList.contains("harga-beras")) return;
+  
+  const input = e.target;
+  const posisi = input.selectionStart;
+  const sebelum = input.value.slice(0, posisi);
+  
+  const jumlahDigit = sebelum.replace(/\D/g, "").length;
+  
+  input.value = formatAngka(input.value);
+  
+  // Pertahankan posisi kursor
+  let posisiBaru = 0;
+  let digitTerhitung = 0;
+  
+  while (posisiBaru < input.value.length &&
+    digitTerhitung < jumlahDigit) {
+    
+    if (/\d/.test(input.value[posisiBaru])) {
+      digitTerhitung++;
+    }
+    
+    posisiBaru++;
+  }
+  
+  input.setSelectionRange(posisiBaru, posisiBaru);
+  
+});
+
 // Hitung modal mixing
 function hitungMixing() {
 
@@ -165,9 +204,9 @@ function hitungMixing() {
   let totalHarga = 0;
 
   barisBeras.forEach(baris => {
-
+    
     const harga = Number(
-      baris.querySelector(".harga-beras").value
+      baris.querySelector(".harga-beras").value.replace(/\./g, "")
     ) || 0;
 
     const jumlah = Number(
@@ -471,22 +510,21 @@ btnKembali.addEventListener("click", function() {
 });
 
 // Tombol menu Riwayat Mixing
-document.getElementById("btnRiwayat").addEventListener("click", function() {
-
-  halamanRiwayat.classList.add("aktif");
-  tampilkanRiwayat();
-
-});
+document.getElementById("btnRiwayat")
+  .addEventListener("click", function() {
+    menuDropdown.classList.remove("aktif");
+    bukaRiwayatDenganHistory();
+    tampilkanRiwayat();
+  });
 
 // Mengamankan teks nama beras saat ditampilkan
 function escapeHTML(teks) {
-  return String(teks).replace(/[&<>"']/g, karakter => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[karakter]);
+  return String(teks)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
 }
 
 function tampilkanDetailRiwayat(id) {
@@ -529,10 +567,10 @@ function tampilkanDetailRiwayat(id) {
     isiDetailRiwayat.innerHTML = `
       <div class="detail-card">
         <h3>Informasi Mixing</h3>
-<div class="detail-total">
-  <span>Digunakan untuk</span>
-  <strong>${escapeHTML(item.tujuanMixing || "-")}</strong>
-</div>
+        <div class="detail-total">
+          <span>Digunakan untuk</span>
+          <strong>${escapeHTML(item.tujuanMixing || "-")}</strong>
+        </div>
         <div class="detail-total">
           <span>Tanggal</span>
           <strong>${tanggalFormat}</strong>
@@ -577,166 +615,166 @@ function tampilkanDetailRiwayat(id) {
         <strong>${formatRupiah(item.modalPerKg)}/kg</strong>
       </div>
       
-<div class="aksi-detail">
-
-  <button type="button" id="btnEditRiwayat">
-    <i class="fa-solid fa-pen-to-square"></i>
-    Edit Riwayat
-  </button>
-
-  <button type="button" id="btnGunakanLagi">
-    <i class="fa-solid fa-rotate-right"></i>
-    Gunakan Lagi
-  </button>
-  
-  <button type="button" id="btnBagikanMixing">
-  <i class="fa-solid fa-share-nodes"></i>
-  Bagikan Hasil
-</button>
-
-  <button type="button" id="btnHapusRiwayat">
-    <i class="fa-solid fa-trash"></i>
-    Hapus Riwayat
-  </button>
-
-</div>
+      <div class="aksi-detail">
+      
+        <button type="button" id="btnEditRiwayat">
+          <i class="fa-solid fa-pen-to-square"></i>
+          Edit Riwayat
+        </button>
+      
+        <button type="button" id="btnGunakanLagi">
+          <i class="fa-solid fa-rotate-right"></i>
+          Gunakan Lagi
+        </button>
+        
+        <button type="button" id="btnBagikanMixing">
+        <i class="fa-solid fa-share-nodes"></i>
+        Bagikan Hasil
+      </button>
+      
+        <button type="button" id="btnHapusRiwayat">
+          <i class="fa-solid fa-trash"></i>
+          Hapus Riwayat
+        </button>
+      
+      </div>
     `;
     
     modalDetailRiwayat.classList.add("aktif");
     
     document.getElementById("btnEditRiwayat").addEventListener("click", function() {
   
-  modeEditRiwayat = true;
-  idRiwayatDiedit = item.id;
-  tanggalRiwayatDiedit = item.tanggal;
+      modeEditRiwayat = true;
+      idRiwayatDiedit = item.id;
+      tanggalRiwayatDiedit = item.tanggal;
+      
+      // Muat kembali tujuan Mixing
+      inputTujuanMixing.value = item.tujuanMixing || "";
+      
+      // Muat pengaturan Mixing
+      inputBerat.value = item.beratKarung;
+      inputBiaya.value = item.biayaTambahan;
+      
+      // Kosongkan daftar beras
+      daftarBeras.innerHTML = "";
+      
+      // Muat komposisi beras
+      item.daftarBeras.forEach(beras => {
+        tambahBarisBeras();
+        
+        const baris = daftarBeras.lastElementChild;
+        
+        baris.querySelector(".nama-beras").value = beras.nama;
+        baris.querySelector(".harga-beras").value = beras.harga;
+        baris.querySelector(".jumlah-beras").value = beras.jumlah;
+      });
   
-  // Muat kembali tujuan Mixing
-  inputTujuanMixing.value = item.tujuanMixing || "";
+      updateJumlahJenis();
+      hitungMixing();
+      
+      // Tutup halaman detail dan riwayat
+      modalDetailRiwayat.classList.remove("aktif");
+      halamanRiwayat.classList.remove("aktif");
   
-  // Muat pengaturan Mixing
-  inputBerat.value = item.beratKarung;
-  inputBiaya.value = item.biayaTambahan;
-  
-  // Kosongkan daftar beras
-  daftarBeras.innerHTML = "";
-  
-  // Muat komposisi beras
-  item.daftarBeras.forEach(beras => {
-    tambahBarisBeras();
-    
-    const baris = daftarBeras.lastElementChild;
-    
-    baris.querySelector(".nama-beras").value = beras.nama;
-    baris.querySelector(".harga-beras").value = beras.harga;
-    baris.querySelector(".jumlah-beras").value = beras.jumlah;
-  });
-  
-  updateJumlahJenis();
-  hitungMixing();
-  
-  // Tutup halaman detail dan riwayat
-  modalDetailRiwayat.classList.remove("aktif");
-  halamanRiwayat.classList.remove("aktif");
-  
-  // Ubah teks tombol simpan
-  btnSimpanMixing.innerHTML = `
-    <i class="fa-solid fa-floppy-disk"></i>
-    Simpan Perubahan
-  `;
-  
-});
+      // Ubah teks tombol simpan
+      btnSimpanMixing.innerHTML = `
+        <i class="fa-solid fa-floppy-disk"></i>
+        Simpan Perubahan
+      `;
+      
+    });
     
     document.getElementById("btnGunakanLagi").addEventListener("click", function() {
-  
-  // Isi kembali tujuan Mixing
-  inputTujuanMixing.value = item.tujuanMixing || "";
-  
-  // Isi kembali pengaturan Mixing
-  inputBerat.value = item.beratKarung;
-  inputBiaya.value = item.biayaTambahan;
-  
-  // Kosongkan daftar beras saat ini
-  daftarBeras.innerHTML = "";
-  
-  // Masukkan kembali semua beras dari riwayat
-  item.daftarBeras.forEach(beras => {
-    tambahBarisBeras();
-    
-    const baris = daftarBeras.lastElementChild;
-    
-    baris.querySelector(".nama-beras").value = beras.nama;
-    baris.querySelector(".harga-beras").value = beras.harga;
-    baris.querySelector(".jumlah-beras").value = beras.jumlah;
-  });
-  
-  // Perbarui jumlah jenis dan hasil perhitungan
-  updateJumlahJenis();
-  hitungMixing();
-  
-  // Tutup halaman detail dan riwayat
-  modalDetailRiwayat.classList.remove("aktif");
-  halamanRiwayat.classList.remove("aktif");
-  
-});
-
-document.getElementById("btnBagikanMixing")
-  .addEventListener("click", async function() {
-    
-    const teksLaporan = buatLaporanMixing(item);
-    
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: "Hasil Mixing Mixbers",
-          text: teksLaporan
-        });
-      } catch (error) {
-        if (error.name !== "AbortError") {
-          alertCustom("Gagal", "Gagal membagikan hasil Mixing.", false, "error");
-          console.error(error);
-        }
-      }
-    } else {
-      const url = "https://wa.me/?text=" +
-        encodeURIComponent(teksLaporan);
       
-      window.open(url, "_blank");
-    }
-    
-  });
+      // Isi kembali tujuan Mixing
+      inputTujuanMixing.value = item.tujuanMixing || "";
+      
+      // Isi kembali pengaturan Mixing
+      inputBerat.value = item.beratKarung;
+      inputBiaya.value = item.biayaTambahan;
+      
+      // Kosongkan daftar beras saat ini
+      daftarBeras.innerHTML = "";
+      
+      // Masukkan kembali semua beras dari riwayat
+      item.daftarBeras.forEach(beras => {
+        tambahBarisBeras();
+        
+        const baris = daftarBeras.lastElementChild;
+        
+        baris.querySelector(".nama-beras").value = beras.nama;
+        baris.querySelector(".harga-beras").value = beras.harga;
+        baris.querySelector(".jumlah-beras").value = beras.jumlah;
+      });
+      
+      // Perbarui jumlah jenis dan hasil perhitungan
+      updateJumlahJenis();
+      hitungMixing();
+      
+      // Tutup halaman detail dan riwayat
+      modalDetailRiwayat.classList.remove("aktif");
+      halamanRiwayat.classList.remove("aktif");
+      
+    });
 
-document.getElementById("btnHapusRiwayat").addEventListener("click", async function() {
+    document.getElementById("btnBagikanMixing")
+      .addEventListener("click", async function() {
+        
+        const teksLaporan = buatLaporanMixing(item);
+        
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: "Hasil Mixing Mixbers",
+              text: teksLaporan
+            });
+          } catch (error) {
+            if (error.name !== "AbortError") {
+              alertCustom("Gagal", "Gagal membagikan hasil Mixing.", false, "error");
+              console.error(error);
+            }
+          }
+        } else {
+          const url = "https://wa.me/?text=" +
+            encodeURIComponent(teksLaporan);
+          
+          window.open(url, "_blank");
+        }
+        
+      });
+
+    document.getElementById("btnHapusRiwayat").addEventListener("click", async function() {
   
-  const yakin = await alertCustom(
-    "Konfirmasi Hapus", "Apakah kamu yakin ingin menghapus riwayat Mixing ini?", true, "hapus"
-  );
+      const yakin = await alertCustom(
+        "Konfirmasi Hapus", "Apakah kamu yakin ingin menghapus riwayat Mixing ini?", true, "hapus"
+      );
   
-  if (!yakin) return;
+      if (!yakin) return;
   
-  const transaksi = dbMixbers.transaction(
-    ["riwayatMixing"],
-    "readwrite"
-  );
+      const transaksi = dbMixbers.transaction(
+        ["riwayatMixing"],
+        "readwrite"
+      );
   
-  const store = transaksi.objectStore("riwayatMixing");
+      const store = transaksi.objectStore("riwayatMixing");
+      
+      store.delete(item.id);
   
-  store.delete(item.id);
+      transaksi.oncomplete = function() {
+        modalDetailRiwayat.classList.remove("aktif");
+        
+        // Perbarui daftar riwayat
+        tampilkanRiwayat();
+        
+        alertCustom("Berhasil", "Riwayat Mixing berhasil dihapus.", false, "berhasil");
+      };
   
-  transaksi.oncomplete = function() {
-    modalDetailRiwayat.classList.remove("aktif");
-    
-    // Perbarui daftar riwayat
-    tampilkanRiwayat();
-    
-    alertCustom("Berhasil", "Riwayat Mixing berhasil dihapus.", false, "berhasil");
-  };
+      transaksi.onerror = function() {
+        alertCustom("Gagal", "Gagal menghapus riwayat Mixing.", false, "error");
+        console.error(transaksi.error);
+      };
   
-  transaksi.onerror = function() {
-    alertCustom("Gagal", "Gagal menghapus riwayat Mixing.", false, "error");
-    console.error(transaksi.error);
-  };
-  
-});
+    });
     
   };
 }
@@ -746,7 +784,7 @@ daftarRiwayat.addEventListener("click", function(e) {
   
   if (!kartu) return;
   
-  tampilkanDetailRiwayat(kartu.dataset.id);
+  bukaDetailDenganHistory(kartu.dataset.id);
 });
 
 btnTutupDetail.addEventListener("click", function() {
@@ -941,4 +979,95 @@ btnAlertBatal.addEventListener("click", function() {
 
   modalAlert.classList.remove("aktif");
   selesai(false);
+});
+
+/* MENJAGA HEADER SAAT KEYBOARD ANDROID MUNCUL */
+
+const headerMixbers = document.querySelector(".header");
+const viewportMixbers = window.visualViewport;
+
+function jagaPosisiHeader() {
+  if (!headerMixbers || !viewportMixbers) return;
+
+  const offsetAtas = viewportMixbers.offsetTop;
+
+  headerMixbers.style.transform =
+    `translate3d(0, ${offsetAtas}px, 0)`;
+}
+
+if (viewportMixbers) {
+  viewportMixbers.addEventListener(
+    "scroll",
+    jagaPosisiHeader
+  );
+
+  viewportMixbers.addEventListener(
+    "resize",
+    jagaPosisiHeader
+  );
+
+  window.addEventListener(
+    "scroll",
+    jagaPosisiHeader
+  );
+
+  jagaPosisiHeader();
+}
+
+/* =================================
+   NAVIGASI TOMBOL KEMBALI ANDROID
+================================= */
+
+// Tandai halaman awal Mixbers
+history.replaceState(
+  { mixbersView: "awal" },
+  "",
+  location.href
+);
+
+// Buka halaman Riwayat
+function bukaRiwayatDenganHistory() {
+  history.pushState(
+    { mixbersView: "riwayat" },
+    "",
+    location.href
+  );
+
+  halamanRiwayat.classList.add("aktif");
+}
+
+// Buka Detail Mixing
+function bukaDetailDenganHistory(id) {
+  history.pushState(
+    { mixbersView: "detail" },
+    "",
+    location.href
+  );
+
+  tampilkanDetailRiwayat(id);
+}
+
+// Deteksi tombol kembali Android
+window.addEventListener("popstate", function(e) {
+
+  const halaman = e.state?.mixbersView || "awal";
+
+  // Kembali ke halaman awal
+  if (halaman === "awal") {
+    modalDetailRiwayat.classList.remove("aktif");
+    halamanRiwayat.classList.remove("aktif");
+  }
+
+  // Kembali dari detail ke riwayat
+  else if (halaman === "riwayat") {
+    modalDetailRiwayat.classList.remove("aktif");
+    halamanRiwayat.classList.add("aktif");
+  }
+
+  // Tetap berada di detail
+  else if (halaman === "detail") {
+    halamanRiwayat.classList.add("aktif");
+    modalDetailRiwayat.classList.add("aktif");
+  }
+
 });

@@ -13,14 +13,18 @@
   --abu: #64748b;
   --border: #e2e8f0;
 }
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
 
 body {
   font-family: Arial, sans-serif;
   background: var(--biru);
   color: var(--teks);
-  min-height: 100dvh;
-  max-height: 100dvh;
-  overflow: hidden;
 }
 
 /* HEADER */
@@ -30,8 +34,10 @@ body {
   color: white;
   padding: 6px 10px 10px;
   border-radius: 0 0 20px 20px;
-  position: sticky;
+  position: fixed;
   top: 0;
+  right: 0;
+  left: 0;
   z-index: 100;
   box-shadow: 0 6px 6px #55500050;
   height: 196px;
@@ -131,11 +137,11 @@ body {
 
 .wrapper {
   background: var(--background);
-  height: 100vh;
+  height: 100%;
+  overflow: hidden;
 }
 
 /* CONTAINER */
-
 .container {
   width: 100%;
   max-width: 600px;
@@ -144,7 +150,6 @@ body {
 }
 
 /* CARD */
-
 .card {
   background: var(--putih);
   border-radius: 14px;
@@ -158,12 +163,14 @@ body {
   max-height: calc(100dvh - 360px);
   overflow-y: auto;
   padding: 0 10px;
+  margin-top: 196px;
 }
 
 .card.bottom {
-  position: absolute;
+  position: fixed;
   bottom: 0;
   left: 0;
+  right: 0;
   border-radius: 20px 20px 0 0;
   background: var(--biru);
   color: white;
@@ -618,6 +625,10 @@ button {
   background: transparent;
   color: var(--teks);
   font-size: 14px;
+}
+
+.pencarian-riwayat input:focus {
+  box-shadow: none;
 }
 
 .pencarian-riwayat input::placeholder {
