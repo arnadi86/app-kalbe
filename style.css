@@ -739,6 +739,12 @@ button {
   font-weight: 700;
 }
 
+.alert-card .alert-pesan-box {
+  max-height: calc(100dvh - 300px);
+  position: relative;
+  overflow-y: auto;
+}
+
 .alert-card p {
   margin: 0;
   color: #64748b;

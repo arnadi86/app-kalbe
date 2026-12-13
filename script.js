@@ -67,6 +67,7 @@ const modalPengaturan = document.getElementById("modalPengaturan");
 const btnTutupPengaturan = document.getElementById("btnTutupPengaturan");
 
 const btnBagikanAplikasi = document.getElementById("btnBagikanAplikasi");
+const btnDukungan = document.getElementById("btnDukungan");
 
 const inputBiayaTambahan = document.getElementById("inputBiayaTambahan");
 const inputBeratKarung = document.getElementById("inputBeratKarung");
@@ -964,7 +965,11 @@ function alertCustom(judul, pesan, konfirmasi = false, jenis = "info") {
 
     // Atur tombol
     btnAlertBatal.style.display = konfirmasi ? "block" : "none";
-    btnAlertOK.textContent = konfirmasi ? "Ya, Lanjutkan" : "Mengerti";
+    
+    btnAlertOK.textContent = konfirmasi ? "Lanjut" : "Mengerti";
+
+    btnAlertOK.style.background =
+    jenis === "hapus" ? "#dc2626" : "#1688c9";
 
     modalAlert.classList.add("aktif");
   });
@@ -1292,4 +1297,29 @@ btnBagikanAplikasi.addEventListener("click", async function() {
     }
   }
 
+});
+
+btnDukungan.addEventListener("click", async () => {
+  const lanjut = await alertCustom(
+    "Dukungan Anda",
+    `Dukung Pengembangan MixBers❤️
+    
+    MixBers dibuat untuk membantu Anda menghitung modal beras campuran dengan lebih mudah, praktis, dan efisien.
+
+    Aplikasi ini dapat digunakan secara gratis.Jika MixBers bermanfaat dan membantu pekerjaan Anda, Anda dapat memberikan dukungan secara sukarela untuk membantu pengembangan dan pemeliharaan aplikasi ini.
+
+    Tidak ada kewajiban untuk berdonasi.Dukungan sekecil apa pun sangat berarti dan menjadi penyemangat untuk terus mengembangkan Mixbers agar semakin baik.
+
+    Terima kasih telah menggunakan Mixbers dan menjadi bagian dari perjalanan pengembangannya🙏`,
+    true,
+    "info"
+  );
+  
+  if (!lanjut) return;
+  
+  window.open(
+    "https://saweria.co/siapdan",
+    "_blank"
+  );
+  
 });
