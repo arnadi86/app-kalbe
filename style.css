@@ -258,6 +258,7 @@ input:focus {
   border: 10px solid white;
   border-left: 0;
   border-right: 0;
+  border-radius: 8px;
   box-shadow: 0 0 0 1px var(--border);
 }
 
