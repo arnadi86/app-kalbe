@@ -53,6 +53,22 @@ body {
   position: relative;
 }
 
+.header-instal #btnInstal {
+  background: white;
+  color: var(--biru-gelap);
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.header-instal #btnInstal {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
 .header-menu {
   position: relative;
 }

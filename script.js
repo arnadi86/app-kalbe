@@ -1071,3 +1071,113 @@ window.addEventListener("popstate", function(e) {
   }
 
 });
+
+
+/* =================================
+   INSTAL APLIKASI MIXBERS
+================================= */
+
+const btnInstal = document.getElementById("btnInstal");
+
+let promptInstal = null;
+
+// Tangkap permintaan instalasi dari browser
+window.addEventListener("beforeinstallprompt", function(e) {
+  e.preventDefault();
+
+  promptInstal = e;
+
+  // Tampilkan tombol instal
+  btnInstal.style.display = "flex";
+});
+
+// Klik tombol instal
+
+function deteksiPerangkatIOS() {
+  return /iphone|ipad|ipod/i.test(navigator.userAgent);
+}
+
+function sudahTerinstal() {
+  return window.matchMedia("(display-mode: standalone)").matches ||
+         window.navigator.standalone === true;
+}
+
+btnInstal.addEventListener("click", async function() {
+
+  if (sudahTerinstal()) {
+    alertCustom(
+      "Mixbers Sudah Terpasang",
+      "Aplikasi Mixbers sudah tersedia di perangkat Anda.",
+      false,
+      "info"
+    );
+    return;
+  }
+
+  if (deteksiPerangkatIOS()) {
+    alertCustom(
+      "Instal Mixbers di iPhone",
+      "1. Buka menu Bagikan di Safari.\n\n2. Pilih Tambahkan ke Layar Utama.\n\n3. Aktifkan Buka sebagai App jika tersedia.\n\n4. Tekan Tambahkan.",
+      false,
+      "info"
+    );
+    return;
+  }
+
+  if (!promptInstal) {
+    alertCustom(
+      "Instal Mixbers",
+      "Silakan gunakan menu instalasi pada browser Anda.",
+      false,
+      "info"
+    );
+    return;
+  }
+
+  promptInstal.prompt();
+
+  const hasil = await promptInstal.userChoice;
+
+  promptInstal = null;
+
+  if (hasil.outcome === "accepted") {
+    btnInstal.style.display = "none";
+  }
+
+});
+
+// Deteksi aplikasi berhasil diinstal
+window.addEventListener("appinstalled", function() {
+
+  btnInstal.style.display = "none";
+
+  alertCustom(
+    "Instalasi Berhasil",
+    "Mixbers berhasil dipasang di perangkat Anda!",
+    false,
+    "berhasil"
+  );
+
+});
+
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", async () => {
+    try {
+      const registrasi = await navigator.serviceWorker.register("./sw.js");
+
+      console.log("Service Worker berhasil didaftarkan!");
+
+      if (registrasi.installing) {
+        console.log("Service Worker sedang diinstal.");
+      } else if (registrasi.waiting) {
+        console.log("Service Worker menunggu aktivasi.");
+      } else if (registrasi.active) {
+        console.log("Service Worker sudah aktif.");
+      }
+
+    } catch (error) {
+      console.error("Service Worker gagal:", error);
+    }
+  });
+}

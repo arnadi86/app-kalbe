@@ -1,4 +1,5 @@
-const CACHE_NAME = "omsetku-v1.0.1";
+const CACHE_NAME = "mixbers-v1.0.1";
+const CACHE_PREFIX = "mixbers-";
 
 const FILES_TO_CACHE = [
   "./",
@@ -20,39 +21,45 @@ const FILES_TO_CACHE = [
   "./icons/icon-maskable-512.png"
 ];
 
-// Memasang Service Worker dan menyimpan file aplikasi
+// INSTALL
 self.addEventListener("install", event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => {
-      return cache.addAll(FILES_TO_CACHE);
-    })
+    (async () => {
+      const cache = await caches.open(CACHE_NAME);
+      await cache.addAll(FILES_TO_CACHE);
+      await self.skipWaiting();
+    })()
   );
-
-  self.skipWaiting();
 });
 
-// Mengaktifkan Service Worker dan membersihkan cache versi lama
+// ACTIVATE
 self.addEventListener("activate", event => {
   event.waitUntil(
-    caches.keys().then(keys => {
-      return Promise.all(
+    (async () => {
+      const keys = await caches.keys();
+
+      await Promise.all(
         keys
-          .filter(key => key !== CACHE_NAME)
+          .filter(key =>
+            key.startsWith(CACHE_PREFIX) &&
+            key !== CACHE_NAME
+          )
           .map(key => caches.delete(key))
       );
-    })
-  );
 
-  self.clients.claim();
+      await self.clients.claim();
+    })()
+  );
 });
 
-// Mengambil file terbaru dari jaringan, cache sebagai cadangan
+// FETCH
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
 
   const url = new URL(event.request.url);
 
-  if (url.origin !== self.location.origin) return;
+  // Hanya menangani file dalam folder aplikasi
+  if (!url.href.startsWith(self.registration.scope)) return;
 
   event.respondWith(
     (async () => {
@@ -66,22 +73,25 @@ self.addEventListener("fetch", event => {
         if (response.ok) {
           const cache = await caches.open(CACHE_NAME);
           await cache.put(event.request, response.clone());
+          return response;
         }
 
-        return response;
+        const cached = await caches.match(event.request);
+        return cached || response;
 
       } catch (error) {
-        const cachedResponse = await caches.match(event.request);
+        const cached = await caches.match(event.request);
 
-        if (cachedResponse) {
-          return cachedResponse;
-        }
+        if (cached) return cached;
 
         if (event.request.mode === "navigate") {
           return caches.match("./index.html");
         }
 
-        throw error;
+        return new Response("Anda sedang offline.", {
+          status: 503,
+          statusText: "Offline"
+        });
       }
     })()
   );
