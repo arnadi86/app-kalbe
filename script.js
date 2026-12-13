@@ -55,7 +55,6 @@ let idRiwayatDiedit = null;
 let tanggalRiwayatDiedit = null;
 let semuaRiwayatMixing = [];
 
-const btnRefresh = document.getElementById("btnRefresh");
 const btnMenu = document.getElementById("btnMenu");
 const menuDropdown = document.getElementById("menuDropdown");
 
@@ -1363,8 +1362,4 @@ btnDukungan.addEventListener("click", async () => {
     "_blank"
   );
   
-});
-
-btnRefresh.addEventListener("click", () => {
-  window.location.reload();
 });

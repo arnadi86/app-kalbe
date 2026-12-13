@@ -74,12 +74,6 @@ body {
   gap: 10px;
 }
 
-.header-menu #btnRefresh {
-  background: transparent;
-  color: white;
-  font-size: 16px;
-}
-
 .header-menu > button {
   width: 30px;
   height: 30px;
