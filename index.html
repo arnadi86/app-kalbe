@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="theme-color" content="#1688c9">
+    <title>Mixbers</title>
+    <meta name="description" content="Mixbers - Aplikasi perhitungan modal beras praktis dan mudah dapat dikelola dan disimpan secara lokal langsung di perangkat.">
+    <link rel="icon" type="image/png" sizes="48x48" href="./icons/icon-48.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="./icons/icon-96.png">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Mixbers">
+    <meta property="og:description" content="Mixbers - Aplikasi perhitungan modal beras praktis dan mudah dapat dikelola dan disimpan secara lokal langsung di perangkat.">
+    <meta property="og:url" content="https://arnadi86.github.io/mixbers/">
+    <meta property="og:image" content="https://arnadi86.github.io/mixbers/og-pw-mixbers.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./fonts/css/all.min.css">
+  </head>
+<body>
+  
+  <div class="wrapper">
+
+    <header class="header">
+      <div class="header-content">
+        <div class="header-start">
+          <div class="logo">
+            <i class="fa-solid fa-scale-balanced"></i>
+          </div>
+  
+          <div class="header-info">
+            <h1>Mixbers</h1>
+          </div>
+        </div>
+  
+        <div class="header-menu">
+        
+          <button type="button" id="btnMenu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        
+          <div id="menuDropdown" class="menu-dropdown">
+        
+            <button type="button" id="btnRiwayat">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+              Riwayat Mixing
+            </button>
+        
+            <button type="button" id="btnBackup">
+              <i class="fa-solid fa-database"></i>
+              Backup Data
+            </button>
+        
+            <button type="button" id="btnPengaturan">
+              <i class="fa-solid fa-gear"></i>
+              Pengaturan
+            </button>
+        
+            <button type="button" id="btnTentang">
+              <i class="fa-solid fa-circle-info"></i>
+              Tentang Aplikasi
+            </button>
+        
+          </div>
+        
+        </div>
+  
+      </div>
+      
+      <div class="hasil-card">
+        <div class="ringkasan-mixing">
+          <div>
+            <span>Total Karung</span>
+            <strong id="totalKarung">0</strong>
+          </div>
+          
+          <div>
+            <span>Total Pembelian</span>
+            <strong id="totalPembelian">Rp0</strong>
+          </div>
+          
+          <div>
+            <span>Rata-rata per Karung</span>
+            <strong id="rataKarung">Rp0</strong>
+          </div>
+        </div>
+        
+        <p>Modal per kilogram</p>
+        
+        <div class="hasil-mixing">
+        
+          <h1 id="hasilModal">Rp0</h1>
+                  
+          <button type="button" id="btnSimpanMixing">
+            <i class="fa-solid fa-floppy-disk"></i>
+            Simpan Mixing
+          </button>
+      
+        </div>
+        
+      </div>
+      
+    </header>
+  
+    <main class="container">
+  
+      <section class="card card-add">
+  
+        <div class="section-header">
+          <h2>Daftar Beras</h2>
+  
+          <span id="jumlahJenis">0 jenis</span>
+        </div>
+        
+        <div class="form-tujuan">
+          <label for="tujuanMixing">
+            Hasil Mixing Digunakan Untuk
+          </label>
+        
+          <input
+            type="text"
+            id="tujuanMixing"
+            placeholder="Contoh: Beras ketengan Rp12.000/kg"
+          >
+        </div>
+  
+        <div id="daftarBeras"></div>
+        
+        <div class="btn-tambah">
+        <button id="btnTambah" type="button">
+          <i class="fa-solid fa-plus"></i>
+          Tambah Beras
+        </button>
+        </div>
+  
+      </section>
+  
+      <section class="card bottom">
+  
+        <h2>Pengaturan Mixing</h2>
+        <div class="col">
+        <div class="form-group">
+          <label for="beratKarung">Berat per karung (kg)</label>
+          <input
+            type="number"
+            id="beratKarung"
+            value="50"
+            min="1"
+          >
+        </div>
+  
+        <div class="form-group">
+          <label for="biayaTambahan">Biaya tambahan (Rp)</label>
+          <input
+            type="number"
+            id="biayaTambahan"
+            value="10000"
+            min="0"
+          >
+        </div>
+        </div>
+  
+      </section>
+  
+    </main>
+    
+    <!-- HALAMAN RIWAYAT MIXING -->
+    <section id="halamanRiwayat" class="halaman-riwayat">
+      
+      <div class="riwayat-header">
+        <h2>Riwayat Mixing</h2>
+        
+        <button type="button" id="btnKembali">
+          <i class="fa-solid fa-arrow-left"></i>
+          Kembali
+        </button>
+      </div>
+      
+      <div class="pencarian-riwayat">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input
+          type="search"
+          id="inputCariRiwayat"
+          placeholder="Cari tujuan atau nama beras..."
+        >
+      </div>
+      
+      <div id="daftarRiwayat"></div>
+      
+    </section>
+
+    <div id="modalDetailRiwayat" class="modal-detail-riwayat">
+      <div class="detail-header">
+        <h2>Detail Mixing</h2>
+        <button type="button" id="btnTutupDetail">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      
+      <div id="isiDetailRiwayat"></div>
+    </div>
+
+  </div>
+  
+  <div id="modalAlert" class="modal-alert">
+    <div class="alert-card">
+  
+      <div id="alertIcon" class="alert-icon info">
+        <i class="fa-solid fa-circle-info"></i>
+      </div>
+  
+      <h3 id="alertJudul">Informasi</h3>
+  
+      <p id="alertPesan">Pesan alert</p>
+  
+      <div class="alert-actions">
+        <button type="button" id="btnAlertBatal">
+          Batal
+        </button>
+  
+        <button type="button" id="btnAlertOK">
+          Mengerti
+        </button>
+      </div>
+  
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+
+</body>
+</html>
