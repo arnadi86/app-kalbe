@@ -155,7 +155,12 @@ function updateJumlahJenis() {
 
   jumlahJenis.textContent = `${total} jenis`;
   
+  const inputTujuanMixing = document.getElementById("tujuanMixing");
   const barisBeras = document.querySelectorAll(".baris-beras");
+  
+  inputTujuanMixing.addEventListener("input", () => {
+    formatTeks(inputTujuanMixing);
+  });
 
   for (const baris of barisBeras) {
     const namaBeras = baris.querySelector(".nama-beras");
