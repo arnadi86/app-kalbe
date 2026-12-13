@@ -174,26 +174,16 @@ body {
 }
 
 .card.card-add {
-  position: relative;
-  min-height: calc(100dvh - 360px);
-  max-height: calc(100dvh - 360px);
+  position: absolute;
+  min-height: calc(100dvh - 212px);
+  max-height: calc(100dvh - 212px);
   overflow-y: auto;
   padding: 0 10px;
   margin-top: 196px;
-}
-
-.card.bottom {
-  position: fixed;
+  border-radius: 20px 20px 0 0;
+  right: 0;
   bottom: 0;
   left: 0;
-  right: 0;
-  border-radius: 20px 20px 0 0;
-  background: var(--biru);
-  color: white;
-  padding: 20px 20px 10px;
-  margin: 0;
-  height: 134px;
-  box-shadow: 0 -1px 1px white;
 }
 
 .card .col {
@@ -775,4 +765,209 @@ button {
 
 #btnAlertBatal:active {
   background: #e2e8f0;
+}
+
+
+/* MODAL TENTANG APLIKASI */
+#modalTentang {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.5);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+#modalTentang.aktif {
+  display: flex;
+}
+
+#modalTentang .modal-content {
+  width: 100%;
+  max-width: 380px;
+  background: var(--background);
+  border-radius: 18px;
+  overflow: hidden;
+  animation: munculModal 0.2s ease;
+}
+
+#modalTentang .modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 18px;
+  background: var(--biru);
+  color: white;
+}
+
+#modalTentang .modal-header h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+#modalTentang .modal-header button {
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.tentang-body {
+  padding: 25px 20px 20px;
+  text-align: center;
+}
+
+.logo-tentang img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  border-radius: 20px;
+}
+
+.tentang-body h2 {
+  margin: 12px 0 6px;
+  color: var(--teks);
+  font-size: 22px;
+}
+
+.deskripsi-tentang {
+  margin: 0 auto 22px;
+  max-width: 270px;
+  color: var(--teks);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.info-tentang {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 5px 14px;
+  text-align: left;
+}
+
+.info-tentang div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+
+.info-tentang div:last-child {
+  border-bottom: none;
+}
+
+.info-tentang span {
+  color: var(--teks);
+  opacity: 0.7;
+}
+
+.info-tentang strong {
+  color: var(--teks);
+  text-align: right;
+}
+
+.copyright-tentang {
+  margin: 20px 0 0;
+  color: var(--teks);
+  opacity: 0.6;
+  font-size: 11px;
+}
+
+
+/* MODAL PENGATURAN */
+#modalPengaturan {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.5);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+#modalPengaturan.aktif {
+  display: flex;
+}
+
+#modalPengaturan .modal-content {
+  width: 100%;
+  max-width: 380px;
+  background: var(--background);
+  border-radius: 18px;
+  overflow: hidden;
+  animation: munculModal 0.2s ease;
+}
+
+#modalPengaturan .modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 18px;
+  background: var(--biru);
+  color: white;
+}
+
+#modalPengaturan .modal-header h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+#modalPengaturan .modal-header button {
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.pengaturan-body {
+  padding: 20px;
+}
+
+.form-pengaturan {
+  margin-bottom: 18px;
+}
+
+.form-pengaturan label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--teks);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form-pengaturan input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--background);
+  color: var(--teks);
+  font-size: 15px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.form-pengaturan input:focus {
+  border-color: var(--biru);
+}
+
+#btnSimpanPengaturan {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background: var(--biru);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
 }

@@ -2,13 +2,13 @@
 // DATABASE MIXBERS
 // ===================================
 
-let dbMixbers;
+let dbMixBers;
 
-function bukaDatabaseMixbers() {
+function bukaDatabaseMixBers() {
 
   return new Promise((resolve, reject) => {
 
-    const request = indexedDB.open("DatabaseMixbers", 1);
+    const request = indexedDB.open("DatabaseMixBers", 1);
 
     request.onupgradeneeded = function(e) {
 
@@ -27,11 +27,11 @@ function bukaDatabaseMixbers() {
 
     request.onsuccess = function(e) {
 
-      dbMixbers = e.target.result;
+      dbMixBers = e.target.result;
 
-      console.log("Database Mixbers berhasil dibuka");
+      console.log("Database MixBers berhasil dibuka");
 
-      resolve(dbMixbers);
+      resolve(dbMixBers);
 
     };
 
@@ -48,7 +48,7 @@ function bukaDatabaseMixbers() {
 }
 
 // Membuka database saat aplikasi dijalankan
-bukaDatabaseMixbers();
+bukaDatabaseMixBers();
 
 let modeEditRiwayat = false;
 let idRiwayatDiedit = null;
@@ -57,6 +57,20 @@ let semuaRiwayatMixing = [];
 
 const btnMenu = document.getElementById("btnMenu");
 const menuDropdown = document.getElementById("menuDropdown");
+
+const btnTentang = document.getElementById("btnTentang");
+const modalTentang = document.getElementById("modalTentang");
+const btnTutupTentang = document.getElementById("btnTutupTentang");
+
+const btnPengaturan = document.getElementById("btnPengaturan");
+const modalPengaturan = document.getElementById("modalPengaturan");
+const btnTutupPengaturan = document.getElementById("btnTutupPengaturan");
+
+const btnBagikanAplikasi = document.getElementById("btnBagikanAplikasi");
+
+const inputBiayaTambahan = document.getElementById("inputBiayaTambahan");
+const inputBeratKarung = document.getElementById("inputBeratKarung");
+const btnSimpanPengaturan = document.getElementById("btnSimpanPengaturan");
 
 const btnSimpanMixing = document.getElementById("btnSimpanMixing");
 const inputTujuanMixing = document.getElementById("tujuanMixing");
@@ -78,6 +92,15 @@ const totalKarung = document.getElementById("totalKarung");
 const totalPembelian = document.getElementById("totalPembelian");
 const rataKarung = document.getElementById("rataKarung");
 const hasilModal = document.getElementById("hasilModal");
+
+// Nilai pengaturan awal
+let biayaTambahan = Number(
+  localStorage.getItem("mixbersBiayaTambahan") ?? 10000
+);
+
+let beratKarung = Number(
+  localStorage.getItem("mixbersBeratKarung") ?? 50
+);
 
 // Membuat baris beras
 function tambahBarisBeras() {
@@ -220,8 +243,8 @@ function hitungMixing() {
 
   });
 
-  const berat = Number(inputBerat.value);
-  const biaya = Number(inputBiaya.value) || 0;
+  const berat = beratKarung;
+  const biaya = biayaTambahan;
 
   totalKarung.textContent = jumlahKarung;
   totalPembelian.textContent = formatRupiah(totalHarga);
@@ -248,9 +271,6 @@ function hitungMixing() {
 
 // Perubahan input
 daftarBeras.addEventListener("input", hitungMixing);
-
-inputBerat.addEventListener("input", hitungMixing);
-inputBiaya.addEventListener("input", hitungMixing);
 
 // Hitung ulang saat baris ditambah atau dihapus
 const tambahBarisLama = tambahBarisBeras;
@@ -290,18 +310,18 @@ menuDropdown.querySelectorAll("button").forEach(button => {
 
 btnSimpanMixing.addEventListener("click", function() {
 
-  if (!dbMixbers) {
+  if (!dbMixBers) {
     alertCustom("Informasi", "Database belum siap.");
     return;
   }
   
   const tujuanMixing = inputTujuanMixing.value.trim();
 
-if (!tujuanMixing) {
-  alertCustom("Perhatian", "Isi terlebih dahulu hasil Mixing digunakan untuk apa.");
-  inputTujuanMixing.focus();
-  return;
-}
+  if (!tujuanMixing) {
+    alertCustom("Perhatian", "Isi terlebih dahulu hasil Mixing digunakan untuk apa.");
+    inputTujuanMixing.focus();
+    return;
+  }
 
   const barisBeras = daftarBeras.querySelectorAll(".baris-beras");
 
@@ -319,7 +339,7 @@ if (!tujuanMixing) {
     // Lewati baris yang benar-benar kosong
     if (!nama && !hargaInput && !jumlahInput) continue;
 
-    const harga = Number(hargaInput);
+    const harga = Number(hargaInput.replace(/\./g, ""));
     const jumlah = Number(jumlahInput);
 
     if (!nama || !hargaInput || !jumlahInput ||
@@ -347,13 +367,16 @@ if (!tujuanMixing) {
     return;
   }
 
-  const berat = Number(inputBerat.value);
-  const biaya = Number(inputBiaya.value);
+  const berat = beratKarung;
+  const biaya = biayaTambahan;
 
   if (!Number.isFinite(berat) || berat <= 0 ||
       !Number.isFinite(biaya) || biaya < 0) {
 
-    alertCustom("Perhatian", "Periksa berat karung dan biaya tambahan.");
+    alertCustom(
+      "Perhatian",
+      "Pengaturan berat karung atau biaya tambahan tidak valid."
+    );
     return;
   }
 
@@ -364,60 +387,60 @@ if (!tujuanMixing) {
 
   // Data yang akan disimpan
   const dataMixing = {
-  ...(modeEditRiwayat ? { id: idRiwayatDiedit } : {}),
-  
-  tanggal: modeEditRiwayat ?
-    tanggalRiwayatDiedit :
-    new Date().toISOString(),
-  
-  tujuanMixing: tujuanMixing,
-  daftarBeras: daftar,
-  totalKarung: jumlahKarung,
-  totalPembelian: totalHarga,
-  beratKarung: berat,
-  biayaTambahan: biaya,
-  rataKarung: hargaAkhir,
-  modalPerKg: modalKg
-};
+    ...(modeEditRiwayat ? { id: idRiwayatDiedit } : {}),
+    
+    tanggal: modeEditRiwayat ?
+      tanggalRiwayatDiedit :
+      new Date().toISOString(),
+    
+    tujuanMixing: tujuanMixing,
+    daftarBeras: daftar,
+    totalKarung: jumlahKarung,
+    totalPembelian: totalHarga,
+    beratKarung: berat,
+    biayaTambahan: biaya,
+    rataKarung: hargaAkhir,
+    modalPerKg: modalKg
+  };
 
   // Simpan ke IndexedDB
   const sedangEdit = modeEditRiwayat;
 
-const transaksi = dbMixbers.transaction(
-  ["riwayatMixing"],
-  "readwrite"
-);
-
-const store = transaksi.objectStore("riwayatMixing");
-
-if (sedangEdit) {
-  store.put(dataMixing);
-} else {
-  store.add(dataMixing);
-}
-
-transaksi.oncomplete = function() {
-  
-  modeEditRiwayat = false;
-  idRiwayatDiedit = null;
-  tanggalRiwayatDiedit = null;
-  
-  resetFormMixing();
-  
-  btnSimpanMixing.innerHTML = `
-    <i class="fa-solid fa-floppy-disk"></i>
-    Simpan Mixing
-  `;
-  
-  alertCustom(
-    "Berhasil",
-    sedangEdit ?
-    "Riwayat Mixing berhasil diperbarui!" :
-    "Mixing berhasil disimpan!",
-    false,
-    "berhasil"
+  const transaksi = dbMixBers.transaction(
+    ["riwayatMixing"],
+    "readwrite"
   );
-};
+  
+  const store = transaksi.objectStore("riwayatMixing");
+  
+  if (sedangEdit) {
+    store.put(dataMixing);
+  } else {
+    store.add(dataMixing);
+  }
+
+  transaksi.oncomplete = function() {
+    
+    modeEditRiwayat = false;
+    idRiwayatDiedit = null;
+    tanggalRiwayatDiedit = null;
+    
+    resetFormMixing();
+    
+    btnSimpanMixing.innerHTML = `
+      <i class="fa-solid fa-floppy-disk"></i>
+      Simpan Mixing
+    `;
+    
+    alertCustom(
+      "Berhasil",
+      sedangEdit ?
+      "Riwayat Mixing berhasil diperbarui!" :
+      "Mixing berhasil disimpan!",
+      false,
+      "berhasil"
+    );
+  };
 
   transaksi.onerror = function() {
     alertCustom("Gagal", "Gagal menyimpan Mixing.", false, "error");
@@ -429,11 +452,11 @@ transaksi.oncomplete = function() {
 // Tampilkan halaman riwayat
 function tampilkanRiwayat() {
 
-  if (!dbMixbers) return;
+  if (!dbMixBers) return;
 
   daftarRiwayat.innerHTML = "";
 
-  const transaksi = dbMixbers.transaction(
+  const transaksi = dbMixBers.transaction(
     ["riwayatMixing"],
     "readonly"
   );
@@ -528,7 +551,7 @@ function escapeHTML(teks) {
 }
 
 function tampilkanDetailRiwayat(id) {
-  const transaksi = dbMixbers.transaction(
+  const transaksi = dbMixBers.transaction(
     ["riwayatMixing"],
     "readonly"
   );
@@ -651,10 +674,6 @@ function tampilkanDetailRiwayat(id) {
       // Muat kembali tujuan Mixing
       inputTujuanMixing.value = item.tujuanMixing || "";
       
-      // Muat pengaturan Mixing
-      inputBerat.value = item.beratKarung;
-      inputBiaya.value = item.biayaTambahan;
-      
       // Kosongkan daftar beras
       daftarBeras.innerHTML = "";
       
@@ -689,10 +708,6 @@ function tampilkanDetailRiwayat(id) {
       // Isi kembali tujuan Mixing
       inputTujuanMixing.value = item.tujuanMixing || "";
       
-      // Isi kembali pengaturan Mixing
-      inputBerat.value = item.beratKarung;
-      inputBiaya.value = item.biayaTambahan;
-      
       // Kosongkan daftar beras saat ini
       daftarBeras.innerHTML = "";
       
@@ -725,7 +740,7 @@ function tampilkanDetailRiwayat(id) {
         if (navigator.share) {
           try {
             await navigator.share({
-              title: "Hasil Mixing Mixbers",
+              title: "Hasil Mixing MixBers",
               text: teksLaporan
             });
           } catch (error) {
@@ -751,7 +766,7 @@ function tampilkanDetailRiwayat(id) {
   
       if (!yakin) return;
   
-      const transaksi = dbMixbers.transaction(
+      const transaksi = dbMixBers.transaction(
         ["riwayatMixing"],
         "readwrite"
       );
@@ -801,10 +816,6 @@ function resetFormMixing() {
   
   // Buat satu baris beras kosong
   tambahBarisBeras();
-  
-  // Kembalikan pengaturan awal
-  inputBerat.value = 50;
-  inputBiaya.value = 10000;
   
   // Reset seluruh hasil perhitungan
   totalKarung.textContent = "0";
@@ -1106,8 +1117,8 @@ btnInstal.addEventListener("click", async function() {
 
   if (sudahTerinstal()) {
     alertCustom(
-      "Mixbers Sudah Terpasang",
-      "Aplikasi Mixbers sudah tersedia di perangkat Anda.",
+      "MixBers Sudah Terpasang",
+      "Aplikasi MixBers sudah tersedia di perangkat Anda.",
       false,
       "info"
     );
@@ -1116,7 +1127,7 @@ btnInstal.addEventListener("click", async function() {
 
   if (deteksiPerangkatIOS()) {
     alertCustom(
-      "Instal Mixbers di iPhone",
+      "Instal MixBers di iPhone",
       "1. Buka menu Bagikan di Safari.\n\n2. Pilih Tambahkan ke Layar Utama.\n\n3. Aktifkan Buka sebagai App jika tersedia.\n\n4. Tekan Tambahkan.",
       false,
       "info"
@@ -1126,7 +1137,7 @@ btnInstal.addEventListener("click", async function() {
 
   if (!promptInstal) {
     alertCustom(
-      "Instal Mixbers",
+      "Instal MixBers",
       "Silakan gunakan menu instalasi pada browser Anda.",
       false,
       "info"
@@ -1153,7 +1164,7 @@ window.addEventListener("appinstalled", function() {
 
   alertCustom(
     "Instalasi Berhasil",
-    "Mixbers berhasil dipasang di perangkat Anda!",
+    "MixBers berhasil dipasang di perangkat Anda!",
     false,
     "berhasil"
   );
@@ -1181,3 +1192,104 @@ if ("serviceWorker" in navigator) {
     }
   });
 }
+
+btnTentang.addEventListener("click", function() {
+  menuDropdown.classList.remove("aktif");
+  modalTentang.classList.add("aktif");
+});
+
+btnTutupTentang.addEventListener("click", function() {
+  modalTentang.classList.remove("aktif");
+});
+
+// Buka modal pengaturan
+btnPengaturan.addEventListener("click", function() {
+  menuDropdown.classList.remove("aktif");
+  
+  /*
+  inputBiayaTambahan.value = biayaTambahan;
+  inputBeratKarung.value = beratKarung;
+  */
+
+  modalPengaturan.classList.add("aktif");
+});
+
+// Tutup modal
+btnTutupPengaturan.addEventListener("click", function() {
+  modalPengaturan.classList.remove("aktif");
+});
+
+// Simpan pengaturan
+btnSimpanPengaturan.addEventListener("click", function() {
+  const biaya = Number(inputBiayaTambahan.value);
+  const berat = Number(inputBeratKarung.value);
+
+  if (
+    inputBiayaTambahan.value.trim() === "" ||
+    inputBeratKarung.value.trim() === "" ||
+    !Number.isFinite(biaya) ||
+    !Number.isFinite(berat) ||
+    biaya < 0 ||
+    berat <= 0
+  ) {
+    alertCustom(
+      "Pengaturan Tidak Valid",
+      "Biaya tambahan tidak boleh negatif dan berat karung harus lebih dari 0.",
+      false,
+      "peringatan"
+    );
+    return;
+  }
+
+  biayaTambahan = biaya;
+  beratKarung = berat;
+
+  localStorage.setItem("mixbersBiayaTambahan", biayaTambahan);
+  localStorage.setItem("mixbersBeratKarung", beratKarung);
+
+  modalPengaturan.classList.remove("aktif");
+
+  alertCustom(
+    "Berhasil",
+    "Pengaturan berhasil disimpan.",
+    false,
+    "berhasil"
+  );
+});
+
+btnBagikanAplikasi.addEventListener("click", async function() {
+
+  menuDropdown.classList.remove("aktif");
+
+  const dataBagikan = {
+    title: "MixBers",
+    text: "Coba aplikasi MixBers! Aplikasi praktis untuk menghitung modal beras mudah dan praktis.",
+    url: window.location.href
+  };
+
+  try {
+    if (navigator.share) {
+      await navigator.share(dataBagikan);
+    } else {
+      await navigator.clipboard.writeText(dataBagikan.url);
+
+      alertCustom(
+        "Berhasil",
+        "Link aplikasi MixBers berhasil disalin. Silakan bagikan kepada teman Anda.",
+        false,
+        "berhasil"
+      );
+    }
+
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      alertCustom(
+        "Gagal Membagikan",
+        "Maaf, aplikasi tidak dapat dibagikan.",
+        false,
+        "error"
+      );
+    }
+  }
+
+});

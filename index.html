@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
     <meta name="theme-color" content="#1688c9">
-    <title>Mixbers</title>
-    <meta name="description" content="Mixbers - Aplikasi perhitungan modal beras praktis dan mudah dapat dikelola dan disimpan secara lokal langsung di perangkat.">
+    <title>MixBers</title>
+    <meta name="description" content="MixBers - Aplikasi perhitungan modal beras praktis dan mudah dapat dikelola dan disimpan secara lokal langsung di perangkat.">
     <link rel="icon" type="image/png" sizes="48x48" href="./icons/icon-48.png">
     <link rel="icon" type="image/png" sizes="96x96" href="./icons/icon-96.png">
     <link rel="apple-touch-icon" href="./icons/icon-192.png">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Mixbers">
-    <meta property="og:description" content="Mixbers - Aplikasi perhitungan modal beras praktis dan mudah dapat dikelola dan disimpan secara lokal langsung di perangkat.">
+    <meta property="og:title" content="MixBers">
+    <meta property="og:description" content="MixBers - Aplikasi perhitungan modal beras praktis dan mudah dapat dikelola dan disimpan secara lokal langsung di perangkat.">
     <meta property="og:url" content="https://arnadi86.github.io/mixbers/">
     <meta property="og:image" content="https://arnadi86.github.io/mixbers/og-pw-mixbers.png">
     <meta property="og:image:width" content="1200">
@@ -32,7 +32,7 @@
           </div>
   
           <div class="header-info">
-            <h1>Mixbers</h1>
+            <h1>MixBers</h1>
           </div>
         </div>
         
@@ -55,9 +55,9 @@
               Riwayat Mixing
             </button>
         
-            <button type="button" id="btnBackup">
-              <i class="fa-solid fa-database"></i>
-              Backup Data
+            <button type="button" id="btnTentang">
+              <i class="fa-solid fa-circle-info"></i>
+              Tentang Aplikasi
             </button>
         
             <button type="button" id="btnPengaturan">
@@ -65,9 +65,9 @@
               Pengaturan
             </button>
         
-            <button type="button" id="btnTentang">
-              <i class="fa-solid fa-circle-info"></i>
-              Tentang Aplikasi
+            <button type="button" id="btnBagikanAplikasi">
+              <i class="fa-solid fa-share-nodes"></i>
+              Bagikan Aplikasi
             </button>
         
           </div>
@@ -144,33 +144,6 @@
   
       </section>
   
-      <section class="card bottom">
-  
-        <h2>Pengaturan Mixing</h2>
-        <div class="col">
-        <div class="form-group">
-          <label for="beratKarung">Berat per karung (kg)</label>
-          <input
-            type="number"
-            id="beratKarung"
-            value="50"
-            min="1"
-          >
-        </div>
-  
-        <div class="form-group">
-          <label for="biayaTambahan">Biaya tambahan (Rp)</label>
-          <input
-            type="number"
-            id="biayaTambahan"
-            value="10000"
-            min="0"
-          >
-        </div>
-        </div>
-  
-      </section>
-  
     </main>
     
     <!-- HALAMAN RIWAYAT MIXING -->
@@ -232,6 +205,97 @@
         </button>
       </div>
   
+    </div>
+  </div>
+  
+  <div id="modalTentang" class="modal">
+    <div class="modal-content">
+  
+      <div class="modal-header">
+        <h3>Tentang Aplikasi</h3>
+        <button type="button" id="btnTutupTentang">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+  
+      <div class="tentang-body">
+        <div class="logo-tentang">
+          <img src="./icons/icon-192.png" alt="Logo MixBers">
+        </div>
+  
+        <h2>MixBers</h2>
+        <p class="deskripsi-tentang">
+          Aplikasi perhitungan modal beras campuran
+          dengan mudah dan praktis.
+        </p>
+  
+        <div class="info-tentang">
+          <div>
+            <span>Nama Aplikasi</span>
+            <strong>MixBers</strong>
+          </div>
+  
+          <div>
+            <span>Versi</span>
+            <strong>1.0.0</strong>
+          </div>
+  
+          <div>
+            <span>Platform</span>
+            <strong>Progressive Web App</strong>
+          </div>
+        </div>
+  
+        <p class="copyright-tentang">
+          © 2026 MixBers. All rights reserved.
+        </p>
+      </div>
+  
+    </div>
+  </div>
+
+  <div id="modalPengaturan" class="modal">
+    <div class="modal-content">
+  
+      <div class="modal-header">
+        <h3>Pengaturan</h3>
+        <button type="button" id="btnTutupPengaturan">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+  
+      <div class="pengaturan-body">
+  
+        <div class="form-pengaturan">
+          <label for="inputBiayaTambahan">
+            Biaya Tambahan (Rp)
+          </label>
+          <input
+            type="number"
+            id="inputBiayaTambahan"
+            min="0"
+            value="10000"
+          >
+        </div>
+  
+        <div class="form-pengaturan">
+          <label for="inputBeratKarung">
+            Berat per Karung (Kg)
+          </label>
+          <input
+            type="number"
+            id="inputBeratKarung"
+            min="1"
+            value="50"
+          >
+        </div>
+  
+        <button type="button" id="btnSimpanPengaturan">
+          <i class="fa-solid fa-floppy-disk"></i>
+          Simpan Pengaturan
+        </button>
+  
+      </div>
     </div>
   </div>
 

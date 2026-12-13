@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Mixbers",
-  "short_name": "Mixbers",
-  "description": "Mixbers - Aplikasi perhitungan modal beras praktis dan mudah dapat dikelola dan disimpan secara lokal langsung di perangkat.",
+  "name": "MixBers",
+  "short_name": "MixBers",
+  "description": "MixBers - Aplikasi perhitungan modal beras praktis dan mudah dapat dikelola dan disimpan secara lokal langsung di perangkat.",
   "lang": "id-ID",
   "dir": "ltr",
   "start_url": "./index.html",
