@@ -105,8 +105,7 @@ let beratKarung = Number(
 );
 
 // Membuat baris beras
-function tambahBarisBeras() {
-
+function tambahBarisBeras(fokusInput = false) {
   const baris = document.createElement("div");
 
   baris.className = "baris-beras";
@@ -142,9 +141,10 @@ function tambahBarisBeras() {
 
   daftarBeras.appendChild(baris);
   
-  const inputs = document.querySelectorAll(".nama-beras");
-  
-  inputs[inputs.length - 1].focus();
+  if (fokusInput) {
+    const inputs = document.querySelectorAll(".nama-beras");
+    inputs[inputs.length - 1].focus();
+  }
 
   updateJumlahJenis();
 }
@@ -155,10 +155,34 @@ function updateJumlahJenis() {
   const total = daftarBeras.querySelectorAll(".baris-beras").length;
 
   jumlahJenis.textContent = `${total} jenis`;
+  
+  const barisBeras = document.querySelectorAll(".baris-beras");
+
+  for (const baris of barisBeras) {
+    const namaBeras = baris.querySelector(".nama-beras");
+    const hargaBeras = baris.querySelector(".harga-beras");
+    const jumlahBeras = baris.querySelector(".jumlah-beras");
+    
+    namaBeras.addEventListener("focusin", () => {
+      namaBeras.select();
+    });
+    hargaBeras.addEventListener("focusin", () => {
+      hargaBeras.select();
+    });
+    jumlahBeras.addEventListener("focusin", () => {
+      jumlahBeras.select();
+    });
+    
+    namaBeras.addEventListener("input", () => {
+      formatTeks(namaBeras);
+    });
+  }
 }
 
 // Tombol tambah
-btnTambah.addEventListener("click", tambahBarisBeras);
+btnTambah.addEventListener("click", function() {
+  tambahBarisBeras(true);
+});
 
 // Hapus baris
 daftarBeras.addEventListener("click", function(e) {
@@ -175,6 +199,19 @@ daftarBeras.addEventListener("click", function(e) {
 
 // Baris pertama
 tambahBarisBeras();
+
+function formatTeks(input) {
+  const posisiKursor = input.selectionStart;
+  
+  input.value = input.value.replace(
+    /(^|\s)(\p{L})/gu,
+    (cocok, spasi, huruf) => {
+      return spasi + huruf.toLocaleUpperCase("id-ID");
+    }
+  );
+  
+  input.setSelectionRange(posisiKursor, posisiKursor);
+}
 
 // Format rupiah
 function formatRupiah(angka) {
@@ -281,8 +318,8 @@ daftarBeras.addEventListener("input", hitungMixing);
 // Hitung ulang saat baris ditambah atau dihapus
 const tambahBarisLama = tambahBarisBeras;
 
-tambahBarisBeras = function() {
-  tambahBarisLama();
+tambahBarisBeras = function(fokusInput = false) {
+  tambahBarisLama(fokusInput);
   hitungMixing();
 };
 
@@ -314,7 +351,7 @@ menuDropdown.querySelectorAll("button").forEach(button => {
 // SIMPAN RIWAYAT MIXING
 // ===================================
 
-btnSimpanMixing.addEventListener("click", function() {
+btnSimpanMixing.addEventListener("click", async function() {
 
   if (!dbMixBers) {
     alertCustom("Informasi", "Database belum siap.");
@@ -324,7 +361,8 @@ btnSimpanMixing.addEventListener("click", function() {
   const tujuanMixing = inputTujuanMixing.value.trim();
 
   if (!tujuanMixing) {
-    alertCustom("Perhatian", "Isi terlebih dahulu hasil Mixing digunakan untuk apa.");
+    const oke = await alertCustom("Perhatian", "Nama beras mixing wajib diisi!", false, "peringatan");
+    if (!oke) return;
     inputTujuanMixing.focus();
     return;
   }
@@ -352,7 +390,7 @@ btnSimpanMixing.addEventListener("click", function() {
         !Number.isFinite(harga) || harga <= 0 ||
         !Number.isInteger(jumlah) || jumlah <= 0) {
 
-      alertCustom("Perhatian", "Periksa kembali nama, harga, dan jumlah beras.");
+      alertCustom("Perhatian", "Periksa kembali nama, harga, dan jumlah beras.", false, "peringatan");
       return;
     }
 
@@ -521,7 +559,7 @@ function tampilkanRiwayat() {
         </div>
       
         <div class="info">
-          Total pembelian: ${formatRupiah(item.totalPembelian)}
+          Total modal: ${formatRupiah(item.totalPembelian)}
         </div>
       `;
 
@@ -602,7 +640,7 @@ function tampilkanDetailRiwayat(id) {
         </div>
         <div class="detail-total">
           <span>Tanggal</span>
-          <strong>${tanggalFormat}</strong>
+          <strong>${tanggalFormat.replace(" pukul", ",")}</strong>
         </div>
         <div class="detail-total">
           <span>Jumlah jenis beras</span>
@@ -622,7 +660,7 @@ function tampilkanDetailRiwayat(id) {
       <div class="detail-card">
         <h3>Rincian Perhitungan</h3>
         <div class="detail-total">
-          <span>Total pembelian</span>
+          <span>Total modal</span>
           <strong>${formatRupiah(item.totalPembelian)}</strong>
         </div>
         <div class="detail-total">
@@ -634,7 +672,7 @@ function tampilkanDetailRiwayat(id) {
           <strong>${formatRupiah(item.biayaTambahan)}</strong>
         </div>
         <div class="detail-total">
-          <span>Rata-rata per karung</span>
+          <span>Modal per karung</span>
           <strong>${formatRupiah(item.rataKarung)}</strong>
         </div>
       </div>
@@ -690,7 +728,7 @@ function tampilkanDetailRiwayat(id) {
         const baris = daftarBeras.lastElementChild;
         
         baris.querySelector(".nama-beras").value = beras.nama;
-        baris.querySelector(".harga-beras").value = formatRupiah(beras.harga);
+        baris.querySelector(".harga-beras").value = formatAngka(beras.harga);
         baris.querySelector(".jumlah-beras").value = beras.jumlah;
       });
   
@@ -724,7 +762,7 @@ function tampilkanDetailRiwayat(id) {
         const baris = daftarBeras.lastElementChild;
         
         baris.querySelector(".nama-beras").value = beras.nama;
-        baris.querySelector(".harga-beras").value = formatRupiah(beras.harga);
+        baris.querySelector(".harga-beras").value = formatAngka(beras.harga);
         baris.querySelector(".jumlah-beras").value = beras.jumlah;
       });
       
@@ -1216,10 +1254,8 @@ btnTutupTentang.addEventListener("click", function() {
 btnPengaturan.addEventListener("click", function() {
   menuDropdown.classList.remove("aktif");
   
-  /*
   inputBiayaTambahan.value = biayaTambahan;
   inputBeratKarung.value = beratKarung;
-  */
 
   modalPengaturan.classList.add("aktif");
 });

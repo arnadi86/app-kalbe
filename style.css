@@ -186,7 +186,7 @@ body {
   padding: 0 10px;
   margin-top: 196px;
   border-radius: 20px 20px 0 0;
-  box-shadow: 0 -1px 1px var(--biru-gelap);
+  box-shadow: 0 -1px 1px #08080820;
 }
 
 .card .col {
@@ -290,6 +290,7 @@ button {
   color: var(--putih);
   border-radius: 9px;
   margin-top: 12px;
+  font-size: 16px;
 }
 
 #btnTambah:active {
