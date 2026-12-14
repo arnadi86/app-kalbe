@@ -372,6 +372,10 @@ btnHitungUlang.addEventListener("click", async function() {
   
   if (!oke) return;
   
+  modeEditRiwayat = false;
+  idRiwayatDiedit = null;
+  tanggalRiwayatDiedit = null;
+  
   resetFormMixing();
 });
 
