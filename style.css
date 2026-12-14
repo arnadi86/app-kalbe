@@ -288,7 +288,7 @@ button {
   background: white;
   color: white;
   color: black;
-  padding: 14px 20px;
+  padding: 14px 10px;
   border-radius: 0 0 20px 20px;
   position: relative;
   overflow: hidden;
@@ -299,6 +299,18 @@ button {
   margin-top: 10px;
 }
 
+.hasil-card .hasil-button {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-right: 0;
+  border-bottom: 0;
+  padding: 10px;
+}
+
 .hasil-card button {
   width: auto;
   height: auto;
@@ -307,9 +319,6 @@ button {
   font-weight: 700;
   font-size: 12px;
   padding: 8px 10px;
-  position: absolute;
-  right: 10px;
-  bottom: 50px;
 }
 
 .hasil-card #btnHitungUlang {
@@ -323,13 +332,11 @@ button {
 
 .hasil-card #btnSimpanMixing {
   background: var(--biru);
-  color: white;
-  top: auto;
-  bottom: 10px;
+  color: var(--putih);
 }
 
 .hasil-card #btnSimpanMixing:active {
-  background: #e8f4fc;
+  background: var(--biru-gelap);
 }
 
 .hasil-card p {
@@ -393,13 +400,6 @@ button {
 
 .btnHapus:active {
   background: #fecaca;
-}
-
-.hasil-mixing {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
 }
 
 .hasil-mixing h1 {
