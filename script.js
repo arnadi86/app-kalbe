@@ -71,9 +71,12 @@ const btnDukungan = document.getElementById("btnDukungan");
 
 const inputBiayaTambahan = document.getElementById("inputBiayaTambahan");
 const inputBeratKarung = document.getElementById("inputBeratKarung");
+const inputBagiRataLiter = document.getElementById("inputBagiRataLiter");
 const btnSimpanPengaturan = document.getElementById("btnSimpanPengaturan");
 
+const btnHitungUlang = document.getElementById("btnHitungUlang");
 const btnSimpanMixing = document.getElementById("btnSimpanMixing");
+
 const inputTujuanMixing = document.getElementById("tujuanMixing");
 
 const modalDetailRiwayat = document.getElementById("modalDetailRiwayat");
@@ -90,9 +93,9 @@ const inputBerat = document.getElementById("beratKarung");
 const inputBiaya = document.getElementById("biayaTambahan");
 
 const totalKarung = document.getElementById("totalKarung");
-const totalPembelian = document.getElementById("totalPembelian");
 const rataKarung = document.getElementById("rataKarung");
-const hasilModal = document.getElementById("hasilModal");
+const hasilModalKilo = document.getElementById("hasilModalKilo");
+const hasilModalLiter = document.getElementById("hasilModalLiter");
 
 // Nilai pengaturan awal
 let biayaTambahan = Number(
@@ -101,6 +104,10 @@ let biayaTambahan = Number(
 
 let beratKarung = Number(
   localStorage.getItem("mixbersBeratKarung") ?? 50
+);
+
+let bagiRataLiter = Number(
+  localStorage.getItem("mixbersBagiRataLiter") ?? 60
 );
 
 // Membuat baris beras
@@ -291,14 +298,16 @@ function hitungMixing() {
   });
 
   const berat = beratKarung;
+  const liter = bagiRataLiter;
   const biaya = biayaTambahan;
 
   totalKarung.textContent = jumlahKarung;
-  totalPembelian.textContent = formatRupiah(totalHarga);
+  //totalPembelian.textContent = formatRupiah(totalHarga);
 
   if (jumlahKarung === 0 || berat <= 0) {
     rataKarung.textContent = "Rp0";
-    hasilModal.textContent = "Rp0";
+    hasilModalKilo.textContent = "Rp0";
+    hasilModalLiter.textContent = "Rp0";
     return;
   }
 
@@ -310,9 +319,12 @@ function hitungMixing() {
 
   // Modal per kilogram
   const modalKg = hargaAkhir / berat;
+  // Modal per Litee
+  const modalLt = hargaAkhir / liter;
 
   rataKarung.textContent = formatRupiah(hargaAkhir);
-  hasilModal.textContent = formatRupiah(modalKg);
+  hasilModalKilo.textContent = formatRupiah(modalKg);
+  hasilModalLiter.textContent = formatRupiah(modalLt);
 
 }
 
@@ -355,6 +367,14 @@ menuDropdown.querySelectorAll("button").forEach(button => {
 // SIMPAN RIWAYAT MIXING
 // ===================================
 
+btnHitungUlang.addEventListener("click", async function() {
+  const oke = await alertCustom("Peringatan", "Jika klik lanjut maka perhitungan mixing akan kembali ke kondisi awal!", true, "peringatan");
+  
+  if (!oke) return;
+  
+  resetFormMixing();
+});
+
 btnSimpanMixing.addEventListener("click", async function() {
 
   if (!dbMixBers) {
@@ -392,8 +412,7 @@ btnSimpanMixing.addEventListener("click", async function() {
 
     if (!nama || !hargaInput || !jumlahInput ||
         !Number.isFinite(harga) || harga <= 0 ||
-        !Number.isInteger(jumlah) || jumlah <= 0) {
-
+        !Number.isFinite(jumlah) || jumlah <= 0) {
       alertCustom("Perhatian", "Periksa kembali nama, harga, dan jumlah beras.", false, "peringatan");
       return;
     }
@@ -416,14 +435,16 @@ btnSimpanMixing.addEventListener("click", async function() {
   }
 
   const berat = beratKarung;
+  const liter = bagiRataLiter;
   const biaya = biayaTambahan;
 
   if (!Number.isFinite(berat) || berat <= 0 ||
+      !Number.isFinite(liter) || liter <= 0 ||
       !Number.isFinite(biaya) || biaya < 0) {
 
     alertCustom(
       "Perhatian",
-      "Pengaturan berat karung atau biaya tambahan tidak valid."
+      "Pengaturan berat karung, bagi rata liter atau biaya tambahan tidak valid."
     );
     return;
   }
@@ -432,6 +453,7 @@ btnSimpanMixing.addEventListener("click", async function() {
   const rataRata = totalHarga / jumlahKarung;
   const hargaAkhir = rataRata + biaya;
   const modalKg = hargaAkhir / berat;
+  const modalLt = hargaAkhir / liter;
 
   // Data yang akan disimpan
   const dataMixing = {
@@ -444,11 +466,12 @@ btnSimpanMixing.addEventListener("click", async function() {
     tujuanMixing: tujuanMixing,
     daftarBeras: daftar,
     totalKarung: jumlahKarung,
-    totalPembelian: totalHarga,
+    totalModal: totalHarga,
     beratKarung: berat,
     biayaTambahan: biaya,
     rataKarung: hargaAkhir,
-    modalPerKg: modalKg
+    modalPerKg: modalKg,
+    modalPerLt: modalLt
   };
 
   // Simpan ke IndexedDB
@@ -474,6 +497,8 @@ btnSimpanMixing.addEventListener("click", async function() {
     tanggalRiwayatDiedit = null;
     
     resetFormMixing();
+    
+    btnRiwayat.click();
     
     btnSimpanMixing.innerHTML = `
       <i class="fa-solid fa-floppy-disk"></i>
@@ -556,14 +581,21 @@ function tampilkanRiwayat() {
           ${escapeHTML(item.tujuanMixing || "-")}
         </div>
       
-        <div class="modal">${formatRupiah(item.modalPerKg)}/kg</div>
-      
-        <div class="info">
-          ${item.daftarBeras.length} jenis beras · ${item.totalKarung} karung
+        <div class="modal">
+          <div class="col">
+            <div>
+              <span>Modal per kilo</span>
+              <strong>${formatRupiah(item.modalPerKg || 0)}</strong>
+            </div>
+            <div>
+              <span>Modal per liter</span>
+              <strong>${formatRupiah(item.modalPerLt || 0)}</strong>
+            </div>
+          </div>
         </div>
       
         <div class="info">
-          Total modal: ${formatRupiah(item.totalPembelian)}
+          ${item.daftarBeras.length} jenis beras · ${item.totalKarung} karung
         </div>
       `;
 
@@ -615,7 +647,7 @@ function tampilkanDetailRiwayat(id) {
     const daftarBerasHTML = item.daftarBeras.map((beras, index) => `
       <div class="detail-beras">
         <div class="nama">
-          ${index + 1}. ${escapeHTML(beras.nama)}
+          ${index + 1}. ${escapeHTML(beras.nama)} x ${beras.jumlah}
         </div>
         <div class="rincian">
           Harga: ${formatRupiah(beras.harga)}<br>
@@ -655,6 +687,77 @@ function tampilkanDetailRiwayat(id) {
           <strong>${item.totalKarung} karung</strong>
         </div>
       </div>
+      
+      <div class="detail-card">
+        <h3>Rincian Modal Per Karung</h3>
+        <table>
+          <caption>${item.tujuanMixing}</caption>
+          <thead>
+            <tr>
+              <th class="left">Berat</th>
+              <th class="center">Per Kilo</th>
+              <th class="center">Kemasan</th>
+              <th class="right">Per Karung</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="left">3 kg</td>
+              <td class="center">${formatRupiah(item.modalPerKg).replace(/^Rp\s/, "")}</td>
+              <td class="center">3.000</td>
+              <td class="right">${formatRupiah(Math.ceil(((item.modalPerKg * 3) + 3000) / 1000) * 1000).replace(/^Rp\s/, "")}</td>
+            </tr>
+            <tr>
+              <td class="left">5 kg</td>
+              <td class="center">${formatRupiah(item.modalPerKg).replace(/^Rp\s/, "")}</td>
+              <td class="center">3.000</td>
+              <td class="right">${formatRupiah(Math.ceil(((item.modalPerKg * 5) + 3000) / 1000) * 1000).replace(/^Rp\s/, "")}</td>
+            </tr>
+            <tr>
+              <td class="left">8 kg</td>
+              <td class="center">${formatRupiah(item.modalPerKg).replace(/^Rp\s/, "")}</td>
+              <td class="center">3.000</td>
+              <td class="right">${formatRupiah(Math.ceil(((item.modalPerKg * 8) + 3000) / 1000) * 1000).replace(/^Rp\s/, "")}</td>
+            </tr>
+            <tr>
+              <td class="left">10 kg</td>
+              <td class="center">${formatRupiah(item.modalPerKg).replace(/^Rp\s/, "")}</td>
+              <td class="center">3.000</td>
+              <td class="right">${formatRupiah(Math.ceil(((item.modalPerKg * 10) + 3000) / 1000) * 1000).replace(/^Rp\s/, "")}</td>
+            </tr>
+            <tr>
+              <td class="left">16 kg</td>
+              <td class="center">${formatRupiah(item.modalPerKg).replace(/^Rp\s/, "")}</td>
+              <td class="center">4.000</td>
+              <td class="right">${formatRupiah(Math.ceil(((item.modalPerKg * 16) + 4000) / 1000) * 1000).replace(/^Rp\s/, "")}</td>
+            </tr>
+            <tr>
+              <td class="left">20 kg</td>
+              <td class="center">${formatRupiah(item.modalPerKg).replace(/^Rp\s/, "")}</td>
+              <td class="center">4.000</td>
+              <td class="right">${formatRupiah(Math.ceil(((item.modalPerKg * 20) + 4000) / 1000) * 1000).replace(/^Rp\s/, "")}</td>
+            </tr>
+            <tr>
+              <td class="left">25 kg</td>
+              <td class="center">${formatRupiah(item.modalPerKg).replace(/^Rp\s/, "")}</td>
+              <td class="center">5.000</td>
+              <td class="right">${formatRupiah(Math.ceil(((item.modalPerKg * 25) + 5000) / 1000) * 1000).replace(/^Rp\s/, "")}</td>
+            </tr>
+            <tr>
+              <td class="left">48 kg</td>
+              <td class="center">${formatRupiah(item.modalPerKg).replace(/^Rp\s/, "")}</td>
+              <td class="center">7.000</td>
+              <td class="right">${formatRupiah(Math.ceil(((item.modalPerKg * 48) + 7000) / 1000) * 1000).replace(/^Rp\s/, "")}</td>
+            </tr>
+            <tr>
+              <td class="left">50 kg</td>
+              <td class="center">${formatRupiah(item.modalPerKg).replace(/^Rp\s/, "")}</td>
+              <td class="center">7.000</td>
+              <td class="right">${formatRupiah(Math.ceil(((item.modalPerKg * 50) + 7000) / 1000) * 1000).replace(/^Rp\s/, "")}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <div class="detail-card">
         <h3>Rincian Beras</h3>
@@ -665,7 +768,7 @@ function tampilkanDetailRiwayat(id) {
         <h3>Rincian Perhitungan</h3>
         <div class="detail-total">
           <span>Total modal</span>
-          <strong>${formatRupiah(item.totalPembelian)}</strong>
+          <strong>${formatRupiah(item.totalModal)}</strong>
         </div>
         <div class="detail-total">
           <span>Berat per karung</span>
@@ -682,8 +785,13 @@ function tampilkanDetailRiwayat(id) {
       </div>
 
       <div class="detail-hasil">
-        <span>Modal per kilogram</span>
-        <strong>${formatRupiah(item.modalPerKg)}/kg</strong>
+        <span>Modal per kilo</span>
+        <strong>${formatRupiah(item.modalPerKg || 0)}/kg</strong>
+      </div>
+      
+      <div class="detail-hasil liter">
+        <span>Modal per liter</span>
+        <strong>${formatRupiah(item.modalPerLt || 0)}/lt</strong>
       </div>
       
       <div class="aksi-detail">
@@ -867,9 +975,10 @@ function resetFormMixing() {
   
   // Reset seluruh hasil perhitungan
   totalKarung.textContent = "0";
-  totalPembelian.textContent = formatRupiah(0);
+  //totalPembelian.textContent = formatRupiah(0);
   rataKarung.textContent = formatRupiah(0);
-  hasilModal.textContent = formatRupiah(0);
+  hasilModalKilo.textContent = formatRupiah(0);
+  hasilModalLiter.textContent = formatRupiah(0);
   
   // Perbarui jumlah jenis
   updateJumlahJenis();
@@ -938,17 +1047,26 @@ function tampilkanHasilPencarian() {
       </div>
 
       <div class="modal">
-        ${formatRupiah(item.modalPerKg)}/kg
+        <div class="col">
+          <div>
+            <span>Modal per kilo</span>
+            <strong>${formatRupiah(item.modalPerKg || 0)}</strong>
+          </div>
+          <div>
+            <span>Modal per liter</span>
+            <strong>${formatRupiah(item.modalPerLt || 0)}</strong>
+          </div>
+        </div>
       </div>
 
       <div class="info">
         ${item.daftarBeras.length} jenis beras ·
         ${item.totalKarung} karung
       </div>
-
+<!--
       <div class="info">
         Total pembelian: ${formatRupiah(item.totalPembelian)}
-      </div>
+      </div>-->
     `;
     
     daftarRiwayat.appendChild(elemen);
@@ -1260,6 +1378,7 @@ btnPengaturan.addEventListener("click", function() {
   
   inputBiayaTambahan.value = biayaTambahan;
   inputBeratKarung.value = beratKarung;
+  inputBagiRataLiter.value = bagiRataLiter;
 
   modalPengaturan.classList.add("aktif");
 });
@@ -1273,18 +1392,22 @@ btnTutupPengaturan.addEventListener("click", function() {
 btnSimpanPengaturan.addEventListener("click", function() {
   const biaya = Number(inputBiayaTambahan.value);
   const berat = Number(inputBeratKarung.value);
+  const nilaiLiter = Number(inputBagiRataLiter.value);
 
   if (
     inputBiayaTambahan.value.trim() === "" ||
     inputBeratKarung.value.trim() === "" ||
+    inputBagiRataLiter.value.trim() === "" ||
     !Number.isFinite(biaya) ||
     !Number.isFinite(berat) ||
+    !Number.isFinite(nilaiLiter) ||
     biaya < 0 ||
-    berat <= 0
+    berat <= 0 ||
+    nilaiLiter <= 0
   ) {
     alertCustom(
       "Pengaturan Tidak Valid",
-      "Biaya tambahan tidak boleh negatif dan berat karung harus lebih dari 0.",
+      "Biaya tambahan tidak boleh negatif, berat karung dan bagi rata liter harus lebih dari 0.",
       false,
       "peringatan"
     );
@@ -1293,9 +1416,11 @@ btnSimpanPengaturan.addEventListener("click", function() {
 
   biayaTambahan = biaya;
   beratKarung = berat;
+  bagiRataLiter = nilaiLiter;
 
   localStorage.setItem("mixbersBiayaTambahan", biayaTambahan);
   localStorage.setItem("mixbersBeratKarung", beratKarung);
+  localStorage.setItem("mixbersBagiRataLiter", bagiRataLiter);
 
   modalPengaturan.classList.remove("aktif");
 

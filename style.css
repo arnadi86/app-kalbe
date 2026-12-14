@@ -30,8 +30,7 @@ body {
 /* HEADER */
 .header {
   background: var(--biru);
-  color: white;
-  padding: 6px 10px 10px;
+  padding: 6px;
   border-radius: 0 0 20px 20px;
   position: fixed;
   top: 0;
@@ -39,7 +38,7 @@ body {
   left: 0;
   z-index: 100;
   box-shadow: 0 4px 6px #00000040, inset 0 -1px 0 var(--biru-gelap);
-  height: 196px;
+  height: 198px;
 }
 
 .header-content {
@@ -48,8 +47,8 @@ body {
   justify-content: space-between;
   gap: 12px;
   max-width: 600px;
-  margin: auto auto 6px;
   position: relative;
+  z-index: 101;
 }
 
 .header-instal #btnInstal {
@@ -77,26 +76,26 @@ body {
 .header-menu > button {
   width: 30px;
   height: 30px;
-  border-radius: 10px;
   background: #ffffff20;
-  color: white;
+  color: var(--biru);
   font-size: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
+  z-index: 10;
 }
 
 .menu-dropdown {
   display: none;
   position: absolute;
-  top: 32px;
+  top: 0;
   right: 0;
   width: 210px;
-  background: white;
-  border-radius: 12px;
+  background: var(--putih);
+  border-radius: 0 0 12px 12px;
   padding: 6px;
-  box-shadow: 0 5px 20px #00000020;
-  z-index: 100;
+  box-shadow: -5px 5px 20px #00000020;
+  z-index: 9;
 }
 
 .menu-dropdown.aktif {
@@ -130,22 +129,15 @@ body {
   display: flex;
   align-items: center;
   gap: 6px;
-}
-
-.logo {
-  width: 26px;
-  height: 26px;
-  background: #ffffff10;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
+  background: var(--biru);
+  color: var(--putih);
+  padding: 2px 6px 2px 0;
+  margin-top: -20px;
+  border-end-end-radius: 10px;
 }
 
 .header-info h1 {
-  font-size: 21px;
-  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  font-size: 16px;
 }
 
 .wrapper {
@@ -174,10 +166,10 @@ body {
   right: 0;
   bottom: 0;
   left: 0;
-  min-height: calc(100dvh - 212px);
-  max-height: calc(100dvh - 212px);
+  min-height: calc(100dvh - 215px);
+  max-height: calc(100dvh - 215px);
   overflow-y: auto;
-  padding: 0 10px;
+  padding: 5px 10px 0;
   margin-top: 196px;
   border-radius: 20px 20px 0 0;
   box-shadow: 0 -1px 1px #08080820;
@@ -249,8 +241,8 @@ input:focus {
 }
 
 #daftarBeras {
-  min-height: calc(100dvh - 365px);
-  max-height: calc(100dvh - 365px);
+  min-height: calc(100dvh - 370px);
+  max-height: calc(100dvh - 370px);
   overflow-y: auto;
   border: 10px solid white;
   border-left: 0;
@@ -283,7 +275,6 @@ button {
   background: var(--biru);
   color: var(--putih);
   border-radius: 9px;
-  margin-top: 12px;
   font-size: 16px;
 }
 
@@ -297,8 +288,48 @@ button {
   background: white;
   color: white;
   color: black;
-  padding: 10px 20px;
-  border-radius: 20px;
+  padding: 14px 20px;
+  border-radius: 0 0 20px 20px;
+  position: relative;
+  overflow: hidden;
+  margin-top: -30px;
+}
+
+.hasil-card .ringkasan-mixing {
+  margin-top: 10px;
+}
+
+.hasil-card button {
+  width: auto;
+  height: auto;
+  margin: 0;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 8px 10px;
+  position: absolute;
+  right: 10px;
+  bottom: 50px;
+}
+
+.hasil-card #btnHitungUlang {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.hasil-card #btnHitungUlang:active {
+  background: #fecaca;
+}
+
+.hasil-card #btnSimpanMixing {
+  background: var(--biru);
+  color: white;
+  top: auto;
+  bottom: 10px;
+}
+
+.hasil-card #btnSimpanMixing:active {
+  background: #e8f4fc;
 }
 
 .hasil-card p {
@@ -307,11 +338,18 @@ button {
   margin-top: 10px;
 }
 
-#hasilModal {
-  font-size: 28px;
-  margin-top: 7px;
-  font-weight: 700;
-  word-break: break-word;
+.hasil-card p.label {
+  color: var(--putih);
+  background: var(--biru);
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 650;
+  display: inline-block;
+}
+
+.hasil-card p.label.liter {
+  background: darkorange;
 }
 
 .baris-beras {
@@ -353,6 +391,10 @@ button {
   color: #dc2626;
 }
 
+.btnHapus:active {
+  background: #fecaca;
+}
+
 .hasil-mixing {
   display: flex;
   align-items: center;
@@ -360,20 +402,8 @@ button {
   gap: 10px;
 }
 
-#btnSimpanMixing {
-  width: auto;
-  height: auto;
-  margin: 0;
-  border-radius: 9px;
-  background: var(--biru);
-  color: white;
-  font-weight: 700;
-  font-size: 12px;
-  padding: 6px 8px;
-}
-
-#btnSimpanMixing:active {
-  background: #e8f4fc;
+.hasil-mixing h1 {
+  font-size: 24px;
 }
 
 .halaman-riwayat {
@@ -425,10 +455,25 @@ button {
 }
 
 .item-riwayat .modal {
+  color: var(--teks);
+  margin-top: 5px;
+}
+
+.item-riwayat .modal .col {
+  display: flex;
+  justify-content: space-between;
+}
+
+.item-riwayat .modal .col span {
+  color: var(--abu);
+  font-size: 13px;
+  display: block;
+}
+
+.item-riwayat .modal .col strong {
   color: var(--biru);
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 700;
-  margin-top: 10px;
 }
 
 .item-riwayat .info {
@@ -492,6 +537,57 @@ button {
   color: var(--teks);
 }
 
+.detail-card table {
+  width: 100%;
+  white-space: nowrap;
+  border-collapse: collapse;
+  border: 1px solid #acc5ef90;
+}
+
+.detail-card table caption {
+  background: var(--abu);
+  color: var(--putih);
+  font-size: 16px;
+  font-weight: 650;
+  padding: 6px;
+}
+
+.detail-card table thead tr {
+  background: #aaf0fe;
+}
+
+.detail-card table tbody tr:nth-child(even) {
+  background: #acc5ef90;
+}
+
+.detail-card table tr {
+  background: var(--background);
+}
+
+.detail-card table th {
+  font-size: 15px;
+  padding: 6px;
+  color: var(--teks);
+}
+
+.detail-card table td {
+  font-size: 15px;
+  padding: 4px 6px;
+  font-weight: 550;
+}
+
+.detail-card table .left {
+  text-align: left;
+}
+
+.detail-card table .center {
+  text-align: center;
+}
+
+.detail-card table .right {
+  text-align: right;
+}
+
 .detail-beras {
   padding: 12px 0;
   border-bottom: 1px solid var(--border);
@@ -527,6 +623,11 @@ button {
   padding: 18px;
   border-radius: 14px;
   text-align: center;
+  margin: 10px auto;
+}
+
+.detail-hasil.liter {
+  background: var(--abu);
 }
 
 .detail-hasil span {
@@ -545,30 +646,33 @@ button {
 }
 
 .item-riwayat .tujuan {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--teks);
-  margin-top: 10px;
-  margin-bottom: 8px;
+  margin-top: 8px;
 }
 
 .aksi-detail {
-  margin-top: 16px;
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
 }
 
-#btnEditRiwayat {
+.aksi-detail button {
   width: 100%;
   height: 46px;
-  margin-bottom: 10px;
   border-radius: 10px;
-  background: #dbeafe;
-  color: #1d4ed8;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+}
+
+#btnEditRiwayat {
+  background: #dbeafe;
+  color: #1d4ed8;
 }
 
 #btnEditRiwayat:active {
@@ -576,13 +680,8 @@ button {
 }
 
 #btnGunakanLagi {
-  width: 100%;
-  height: 48px;
-  border-radius: 10px;
   background: var(--biru);
-  color: white;
-  font-size: 15px;
-  font-weight: 600;
+  color: var(--putih);
 }
 
 #btnGunakanLagi:active {
@@ -590,14 +689,8 @@ button {
 }
 
 #btnBagikanMixing {
-  width: 100%;
-  height: 46px;
-  margin-top: 10px;
-  border-radius: 10px;
   background: #dcfce7;
   color: #15803d;
-  font-size: 15px;
-  font-weight: 600;
 }
 
 #btnBagikanMixing:active {
@@ -605,14 +698,8 @@ button {
 }
 
 #btnHapusRiwayat {
-  width: 100%;
-  height: 46px;
-  margin-top: 10px;
-  border-radius: 10px;
   background: #fee2e2;
   color: #dc2626;
-  font-size: 15px;
-  font-weight: 600;
 }
 
 #btnHapusRiwayat:active {

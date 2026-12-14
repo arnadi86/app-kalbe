@@ -27,10 +27,6 @@
     <header class="header">
       <div class="header-content">
         <div class="header-start">
-          <div class="logo">
-            <i class="fa-solid fa-scale-balanced"></i>
-          </div>
-  
           <div class="header-info">
             <h1>MixBers</h1>
           </div>
@@ -88,21 +84,27 @@
           </div>
           
           <div>
-            <span>Total modal :</span>
-            <strong id="totalPembelian">Rp0</strong>
-          </div>
-          
-          <div>
-            <span>Modal /karung :</span>
+            <span>Modal per karung :</span>
             <strong id="rataKarung">Rp0</strong>
           </div>
         </div>
         
-        <p>Modal per kilogram</p>
+        <p class="label">Modal per kilo</p>
+        
+        <div class="hasil-mixing">
+          <h1 id="hasilModalKilo">Rp0</h1>
+          
+          <button type="button" id="btnHitungUlang">
+            <i class="fa-solid fa-rotate"></i>
+            Hitung Ulang
+          </button>
+        </div>
+        
+        <p class="label liter">Modal per liter</p>
         
         <div class="hasil-mixing">
         
-          <h1 id="hasilModal">Rp0</h1>
+          <h1 id="hasilModalLiter">Rp0</h1>
                   
           <button type="button" id="btnSimpanMixing">
             <i class="fa-solid fa-floppy-disk"></i>
@@ -238,7 +240,7 @@
   
           <div>
             <span>Versi</span>
-            <strong>1.0.0</strong>
+            <strong>1.0.1</strong>
           </div>
   
           <div>
@@ -288,6 +290,18 @@
             id="inputBeratKarung"
             min="1"
             value="50"
+          >
+        </div>
+  
+        <div class="form-pengaturan">
+          <label for="inputBeratKarung">
+            Bagi Rata (Liter)
+          </label>
+          <input
+            type="number"
+            id="inputBagiRataLiter"
+            min="1"
+            value="60"
           >
         </div>
   
