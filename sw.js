@@ -1,4 +1,4 @@
-const CACHE_NAME = "mixbers-v1.0.6";
+const CACHE_NAME = "mixbers-v1.0.7";
 const CACHE_PREFIX = "mixbers-";
 
 const FILES_TO_CACHE = [
