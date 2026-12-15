@@ -51,22 +51,6 @@ body {
   z-index: 101;
 }
 
-.header-instal #btnInstal {
-  background: white;
-  color: var(--biru-gelap);
-  padding: 5px 10px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 12px;
-}
-
-.header-instal #btnInstal {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
 .header-menu {
   position: relative;
   display: flex;
@@ -74,14 +58,41 @@ body {
 }
 
 .header-menu > button {
-  width: 30px;
-  height: 30px;
+  width: auto;
+  height: auto;
   background: #ffffff20;
   color: var(--biru);
   font-size: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.header-menu #btnInstal {
+  background: var(--biru);
+  color: var(--putih);
+  padding: 0 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 10px;
+  height: 18px;
+  margin-top: 6px;
+  display: none;
+}
+
+.header-menu #btnKalkulator {
+  color: #1e293b;
+  width: 30px;
+  height: 30px;
+}
+
+.header-menu #btnKalkulator:active i {
+  color: var(--teks);
+}
+
+.header-menu #btnMenu {
+  width: 30px;
+  height: 30px;
   z-index: 10;
 }
 
@@ -1076,4 +1087,154 @@ button {
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
+}
+
+/* =================================
+   MODAL KALKULATOR
+================================= */
+
+.modal-kalkulator {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.45);
+  
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.modal-kalkulator.aktif {
+  opacity: 1;
+  visibility: visible;
+}
+
+.kalkulator-panel {
+  width: 100%;
+  max-width: 500px;
+  background: #f1f5f9;
+  border-radius: 22px 22px 0 0;
+  padding: 12px 20px 25px;
+  padding-bottom: calc(25px + env(safe-area-inset-bottom));
+  
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+
+.modal-kalkulator.aktif .kalkulator-panel {
+  transform: translateY(0);
+}
+
+.kalkulator-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.handle-kalkulator {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 42px;
+  height: 5px;
+  border-radius: 10px;
+  background: #cbd5e1;
+}
+
+.kalkulator-header h3 {
+  font-size: 18px;
+  color: #1e293b;
+  margin: 12px 0 0;
+}
+
+#btnTutupKalkulator {
+  border: none;
+  background: #e2e8f0;
+  color: #334155;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.kalkulator-display {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 15px;
+  margin-bottom: 15px;
+  text-align: right;
+  min-height: 85px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+#kalkulatorRiwayat {
+  color: #64748b;
+  font-size: 14px;
+  min-height: 20px;
+}
+
+#kalkulatorLayar {
+  color: #1e293b;
+  font-size: 32px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.kalkulator-tombol {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.kalkulator-tombol button {
+  border: none;
+  border-radius: 12px;
+  height: 58px;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 21px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.kalkulator-tombol button:active {
+  transform: scale(0.95);
+  background: #e2e8f0;
+}
+
+.kalkulator-tombol button.operator {
+  background: #1688c9;
+  color: #ffffff;
+}
+
+.kalkulator-tombol button.operator:active {
+  background: #0874b3;
+}
+
+@media (max-height: 650px) {
+  .kalkulator-panel {
+    padding-top: 8px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+  
+  .kalkulator-tombol {
+    gap: 6px;
+  }
+  
+  .kalkulator-tombol button {
+    height: 48px;
+  }
 }

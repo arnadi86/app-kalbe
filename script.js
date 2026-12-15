@@ -1471,3 +1471,181 @@ btnDukungan.addEventListener("click", async () => {
   );
   
 });
+
+// ===================================
+// MODAL KALKULATOR
+// ===================================
+
+const btnKalkulator = document.getElementById("btnKalkulator");
+const btnTutupKalkulator = document.getElementById("btnTutupKalkulator");
+const modalKalkulator = document.getElementById("modalKalkulator");
+
+btnKalkulator.addEventListener("click", function() {
+  modalKalkulator.classList.add("aktif");
+  menuDropdown.classList.remove("aktif");
+});
+
+btnTutupKalkulator.addEventListener("click", function() {
+  modalKalkulator.classList.remove("aktif");
+});
+
+
+const kalkulatorLayar = document.getElementById("kalkulatorLayar");
+const kalkulatorRiwayat = document.getElementById("kalkulatorRiwayat");
+const tombolKalkulator = document.querySelector(".kalkulator-tombol");
+
+let angkaSekarang = "0";
+let angkaSebelumnya = null;
+let operatorKalkulator = null;
+let menungguAngka = false;
+
+function tampilkanAngkaKalkulator() {
+  const angka = Number(angkaSekarang);
+
+  kalkulatorLayar.textContent = Number.isFinite(angka)
+    ? angka.toLocaleString("id-ID", {
+        maximumFractionDigits: 8
+      })
+    : "Error";
+}
+
+function resetKalkulator() {
+  angkaSekarang = "0";
+  angkaSebelumnya = null;
+  operatorKalkulator = null;
+  menungguAngka = false;
+
+  kalkulatorRiwayat.textContent = "";
+  tampilkanAngkaKalkulator();
+}
+
+function masukkanAngka(nilai) {
+  if (menungguAngka) {
+    angkaSekarang = nilai === "." ? "0." : nilai;
+    menungguAngka = false;
+  } else if (nilai === ".") {
+    if (!angkaSekarang.includes(".")) {
+      angkaSekarang += ".";
+    }
+  } else {
+    angkaSekarang =
+      angkaSekarang === "0" ? nilai : angkaSekarang + nilai;
+  }
+
+  tampilkanAngkaKalkulator();
+}
+
+function pilihOperator(operator) {
+  const angka = Number(angkaSekarang);
+
+  if (operatorKalkulator !== null && !menungguAngka) {
+    hitungHasilKalkulator();
+  }
+
+  angkaSebelumnya = Number(angkaSekarang);
+  operatorKalkulator = operator;
+  menungguAngka = true;
+
+  kalkulatorRiwayat.textContent =
+    angkaSebelumnya.toLocaleString("id-ID") +
+    " " + operator;
+}
+
+function hitungHasilKalkulator() {
+  if (operatorKalkulator === null || angkaSebelumnya === null) return;
+
+  const angkaKedua = Number(angkaSekarang);
+  let hasil;
+
+  switch (operatorKalkulator) {
+    case "+":
+      hasil = angkaSebelumnya + angkaKedua;
+      break;
+
+    case "-":
+      hasil = angkaSebelumnya - angkaKedua;
+      break;
+
+    case "*":
+      hasil = angkaSebelumnya * angkaKedua;
+      break;
+
+    case "/":
+      if (angkaKedua === 0) {
+        kalkulatorLayar.textContent = "Tidak bisa dibagi 0";
+        resetKalkulator();
+        kalkulatorLayar.textContent = "Error";
+        return;
+      }
+
+      hasil = angkaSebelumnya / angkaKedua;
+      break;
+  }
+
+  hasil = Number(hasil.toPrecision(12));
+
+  kalkulatorRiwayat.textContent =
+    angkaSebelumnya.toLocaleString("id-ID") +
+    " " + operatorKalkulator + " " +
+    angkaKedua.toLocaleString("id-ID") + " =";
+
+  angkaSekarang = String(hasil);
+  angkaSebelumnya = null;
+  operatorKalkulator = null;
+  menungguAngka = true;
+
+  tampilkanAngkaKalkulator();
+}
+
+tombolKalkulator.addEventListener("click", function(e) {
+  const tombol = e.target.closest("button");
+  if (!tombol) return;
+
+  const nilai = tombol.dataset.value;
+  const aksi = tombol.dataset.action;
+
+  if (nilai !== undefined && aksi === undefined) {
+    masukkanAngka(nilai);
+    return;
+  }
+
+  switch (aksi) {
+    case "clear":
+      resetKalkulator();
+      break;
+
+    case "hapus":
+      if (!menungguAngka) {
+        angkaSekarang =
+          angkaSekarang.length > 1
+            ? angkaSekarang.slice(0, -1)
+            : "0";
+
+        if (angkaSekarang === "-") angkaSekarang = "0";
+        tampilkanAngkaKalkulator();
+      }
+      break;
+
+    case "operator":
+      pilihOperator(nilai);
+      break;
+
+    case "hasil":
+      hitungHasilKalkulator();
+      break;
+
+    case "persen":
+      angkaSekarang = String(Number(angkaSekarang) / 100);
+      tampilkanAngkaKalkulator();
+      break;
+
+    case "tanda":
+      angkaSekarang = String(-Number(angkaSekarang));
+      tampilkanAngkaKalkulator();
+      break;
+
+    case "desimal":
+      masukkanAngka(".");
+      break;
+  }
+});

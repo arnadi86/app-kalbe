@@ -31,15 +31,17 @@
             <h1>MixBers</h1>
           </div>
         </div>
-        
-        <div class="header-instal">
+  
+        <div class="header-menu">
           <button type="button" id="btnInstal">
             <i class="fa-solid fa-download"></i>
             Instal
           </button>
-        </div>
-  
-        <div class="header-menu">
+          
+          <button type="button" id="btnKalkulator">
+            <i class="fa-solid fa-calculator"></i>
+          </button>
+          
           <button type="button" id="btnMenu">
             <i class="fa-solid fa-bars"></i>
           </button>
@@ -240,7 +242,7 @@
   
           <div>
             <span>Versi</span>
-            <strong>1.0.3</strong>
+            <strong>1.0.4</strong>
           </div>
   
           <div>
@@ -316,6 +318,62 @@
       </div>
     </div>
   </div>
+  
+<!-- MODAL KALKULATOR -->
+<div id="modalKalkulator" class="modal-kalkulator">
+  
+  <div class="kalkulator-panel">
+    
+    <div class="kalkulator-header">
+      <div class="handle-kalkulator"></div>
+      
+      <h3>
+        <i class="fa-solid fa-calculator"></i>
+        Kalkulator
+      </h3>
+      
+      <button type="button" id="btnTutupKalkulator">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    
+    <div class="kalkulator-display">
+      <div id="kalkulatorRiwayat"></div>
+      <div id="kalkulatorLayar">0</div>
+    </div>
+    
+    <div class="kalkulator-tombol">
+      
+      <button data-action="clear">AC</button>
+      <button data-action="hapus">⌫</button>
+      <button data-action="persen">%</button>
+      <button class="operator" data-action="operator" data-value="/">÷</button>
+      
+      <button data-value="7">7</button>
+      <button data-value="8">8</button>
+      <button data-value="9">9</button>
+      <button class="operator" data-action="operator" data-value="*">×</button>
+      
+      <button data-value="4">4</button>
+      <button data-value="5">5</button>
+      <button data-value="6">6</button>
+      <button class="operator" data-action="operator" data-value="-">−</button>
+      
+      <button data-value="1">1</button>
+      <button data-value="2">2</button>
+      <button data-value="3">3</button>
+      <button class="operator" data-action="operator" data-value="+">+</button>
+      
+      <button data-action="tanda">±</button>
+      <button data-value="0">0</button>
+      <button data-action="desimal">.</button>
+      <button class="operator" data-action="hasil">=</button>
+      
+    </div>
+    
+  </div>
+  
+</div>
 
   <script src="./script.js"></script>
 
