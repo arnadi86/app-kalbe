@@ -322,7 +322,7 @@ function hitungMixing() {
   // Modal per Litee
   const modalLt = hargaAkhir / liter;
 
-  rataKarung.textContent = formatRupiah(hargaAkhir);
+  rataKarung.textContent = formatRupiah(Math.ceil(hargaAkhir / 1000) * 1000);
   hasilModalKilo.textContent = formatRupiah(modalKg);
   hasilModalLiter.textContent = formatRupiah(modalLt);
 
@@ -654,9 +654,7 @@ function tampilkanDetailRiwayat(id) {
           ${index + 1}. ${escapeHTML(beras.nama)} x ${beras.jumlah}
         </div>
         <div class="rincian">
-          Harga: ${formatRupiah(beras.harga)}<br>
-          Jumlah: ${beras.jumlah} karung<br>
-          Subtotal: ${formatRupiah(beras.subtotal)}
+          ${formatRupiah(beras.harga).replace(/^Rp\s/, "")} x ${beras.jumlah} = ${formatRupiah(beras.subtotal)}
         </div>
       </div>
     `).join("");
@@ -706,34 +704,16 @@ function tampilkanDetailRiwayat(id) {
           </thead>
           <tbody>
             <tr>
-              <td class="left">3 kg</td>
-              <td class="center">${formatRupiah(item.modalPerKg).replace(/^Rp\s/, "")}</td>
-              <td class="center">3.000</td>
-              <td class="right">${formatRupiah(Math.ceil(((item.modalPerKg * 3) + 3000) / 1000) * 1000).replace(/^Rp\s/, "")}</td>
-            </tr>
-            <tr>
               <td class="left">5 kg</td>
               <td class="center">${formatRupiah(item.modalPerKg).replace(/^Rp\s/, "")}</td>
               <td class="center">3.000</td>
               <td class="right">${formatRupiah(Math.ceil(((item.modalPerKg * 5) + 3000) / 1000) * 1000).replace(/^Rp\s/, "")}</td>
             </tr>
             <tr>
-              <td class="left">8 kg</td>
-              <td class="center">${formatRupiah(item.modalPerKg).replace(/^Rp\s/, "")}</td>
-              <td class="center">3.000</td>
-              <td class="right">${formatRupiah(Math.ceil(((item.modalPerKg * 8) + 3000) / 1000) * 1000).replace(/^Rp\s/, "")}</td>
-            </tr>
-            <tr>
               <td class="left">10 kg</td>
               <td class="center">${formatRupiah(item.modalPerKg).replace(/^Rp\s/, "")}</td>
               <td class="center">3.000</td>
               <td class="right">${formatRupiah(Math.ceil(((item.modalPerKg * 10) + 3000) / 1000) * 1000).replace(/^Rp\s/, "")}</td>
-            </tr>
-            <tr>
-              <td class="left">16 kg</td>
-              <td class="center">${formatRupiah(item.modalPerKg).replace(/^Rp\s/, "")}</td>
-              <td class="center">4.000</td>
-              <td class="right">${formatRupiah(Math.ceil(((item.modalPerKg * 16) + 4000) / 1000) * 1000).replace(/^Rp\s/, "")}</td>
             </tr>
             <tr>
               <td class="left">20 kg</td>
@@ -748,16 +728,10 @@ function tampilkanDetailRiwayat(id) {
               <td class="right">${formatRupiah(Math.ceil(((item.modalPerKg * 25) + 5000) / 1000) * 1000).replace(/^Rp\s/, "")}</td>
             </tr>
             <tr>
-              <td class="left">48 kg</td>
-              <td class="center">${formatRupiah(item.modalPerKg).replace(/^Rp\s/, "")}</td>
-              <td class="center">7.000</td>
-              <td class="right">${formatRupiah(Math.ceil(((item.modalPerKg * 48) + 7000) / 1000) * 1000).replace(/^Rp\s/, "")}</td>
-            </tr>
-            <tr>
               <td class="left">50 kg</td>
               <td class="center">${formatRupiah(item.modalPerKg).replace(/^Rp\s/, "")}</td>
-              <td class="center">7.000</td>
-              <td class="right">${formatRupiah(Math.ceil(((item.modalPerKg * 50) + 7000) / 1000) * 1000).replace(/^Rp\s/, "")}</td>
+              <td class="center">-</td>
+              <td class="right">${formatRupiah(Math.ceil(((item.modalPerKg * 50)) / 1000) * 1000).replace(/^Rp\s/, "")}</td>
             </tr>
           </tbody>
         </table>
@@ -784,7 +758,7 @@ function tampilkanDetailRiwayat(id) {
         </div>
         <div class="detail-total">
           <span>Modal per karung</span>
-          <strong>${formatRupiah(item.rataKarung)}</strong>
+          <strong>${formatRupiah(Math.ceil((item.rataKarung) / 1000) * 1000)}</strong>
         </div>
       </div>
 
@@ -1093,13 +1067,13 @@ function buatLaporanMixing(item) {
   
   teks += `* ====================\n`;
   
-  teks += `* ${formatRupiah(item.totalPembelian).replace("Rp", "").trim()} ÷ ${item.totalKarung}\n`;
+  teks += `* ${formatRupiah(item.totalPembelian).replace(/^Rp\s/, "").trim()} ÷ ${item.totalKarung}\n`;
   
-  teks += `* ${formatRupiah(item.totalPembelian / item.totalKarung).replace("Rp", "").trim()} + ${formatRupiah(item.biayaTambahan).replace("Rp", "").trim()}\n`;
+  teks += `* ${formatRupiah(item.totalPembelian / item.totalKarung).replace(/^Rp\s/, "").trim()} + ${formatRupiah(item.biayaTambahan).replace(/^Rp\s/, "").trim()}\n`;
   
-  teks += `* ${formatRupiah(item.rataKarung).replace("Rp", "").trim()} ÷ ${item.beratKarung}\n`;
+  teks += `* ${formatRupiah(item.rataKarung).replace(/^Rp\s/, "").trim()} ÷ ${item.beratKarung}\n`;
   
-  teks += `* ${formatRupiah(item.modalPerKg).replace("Rp", "").trim()}/kg`;
+  teks += `* ${formatRupiah(item.modalPerKg).replace(/^Rp\s/, "").trim()}/kg`;
   
   return teks;
 }
