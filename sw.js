@@ -1,5 +1,5 @@
-const CACHE_NAME = "mixbers-v1.0.7";
-const CACHE_PREFIX = "mixbers-";
+const CACHE_NAME = "kalbe-v1.0.7";
+const CACHE_PREFIX = "kalbe-";
 
 const FILES_TO_CACHE = [
   "./",
@@ -12,13 +12,11 @@ const FILES_TO_CACHE = [
   "./fonts/webfonts/fa-v4compatibility.woff2",
   "./script.js",
   "./manifest.json",
-  "./og-pw-mixbers.png",
+  "./og-pw-kalbe.png",
   "./icons/icon-48.png",
   "./icons/icon-96.png",
   "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./icons/icon-maskable-192.png",
-  "./icons/icon-maskable-512.png"
+  "./icons/icon-512.png"
 ];
 
 // INSTALL

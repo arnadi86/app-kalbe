@@ -4,7 +4,7 @@
 
 let dbMixBers;
 
-function bukaDatabaseMixBers() {
+function bukaDatabaseKalbe() {
 
   return new Promise((resolve, reject) => {
 
@@ -29,7 +29,7 @@ function bukaDatabaseMixBers() {
 
       dbMixBers = e.target.result;
 
-      console.log("Database MixBers berhasil dibuka");
+      console.log("Database Kalbe berhasil dibuka");
 
       resolve(dbMixBers);
 
@@ -48,7 +48,7 @@ function bukaDatabaseMixBers() {
 }
 
 // Membuka database saat aplikasi dijalankan
-bukaDatabaseMixBers();
+bukaDatabaseKalbe();
 
 let modeEditRiwayat = false;
 let idRiwayatDiedit = null;
@@ -99,15 +99,15 @@ const hasilModalLiter = document.getElementById("hasilModalLiter");
 
 // Nilai pengaturan awal
 let biayaTambahan = Number(
-  localStorage.getItem("mixbersBiayaTambahan") ?? 10000
+  localStorage.getItem("kalbeBiayaTambahan") ?? 10000
 );
 
 let beratKarung = Number(
-  localStorage.getItem("mixbersBeratKarung") ?? 50
+  localStorage.getItem("kalbeBeratKarung") ?? 50
 );
 
 let bagiRataLiter = Number(
-  localStorage.getItem("mixbersBagiRataLiter") ?? 60
+  localStorage.getItem("kalbeBagiRataLiter") ?? 60
 );
 
 // Membuat baris beras
@@ -878,7 +878,7 @@ function tampilkanDetailRiwayat(id) {
         if (navigator.share) {
           try {
             await navigator.share({
-              title: "Hasil Mixing MixBers",
+              title: "Hasil Mixing App Kalbe",
               text: teksLaporan
             });
           } catch (error) {
@@ -1091,13 +1091,13 @@ function buatLaporanMixing(item) {
   
   teks += `* 50 kg  =>  ${formatRupiah(Math.ceil(((item.totalModal / item.totalKarung) + item.biayaTambahan) / 100) * 100).replace(/^Rp\s/, "").trim()}\n\n`;
   
-  teks += `_Dibuat dan dikirim oleh_\n_*MixBers*_ _https://arnadi86.github.io/mixbers/_`;
+  teks += `_Dibuat dan dikirim oleh_\n_*App Kalbe*_ _https://arnadi86.github.io/app-kalbe/_`;
   
   return teks;
 }
 
 // =================================
-// CUSTOM ALERT MIXBERS
+// CUSTOM ALERT APP KALBE
 // =================================
 
 function alertCustom(judul, pesan, konfirmasi = false, jenis = "info") {
@@ -1160,25 +1160,25 @@ btnAlertBatal.addEventListener("click", function() {
 
 /* MENJAGA HEADER SAAT KEYBOARD ANDROID MUNCUL */
 
-const headerMixbers = document.querySelector(".header");
-const viewportMixbers = window.visualViewport;
+const headerKalbe = document.querySelector(".header");
+const viewportKalbe = window.visualViewport;
 
 function jagaPosisiHeader() {
-  if (!headerMixbers || !viewportMixbers) return;
+  if (!headerKalbe || !viewportKalbe) return;
 
-  const offsetAtas = viewportMixbers.offsetTop;
+  const offsetAtas = viewportKalbe.offsetTop;
 
-  headerMixbers.style.transform =
+  headerKalbe.style.transform =
     `translate3d(0, ${offsetAtas}px, 0)`;
 }
 
-if (viewportMixbers) {
-  viewportMixbers.addEventListener(
+if (viewportKalbe) {
+  viewportKalbe.addEventListener(
     "scroll",
     jagaPosisiHeader
   );
 
-  viewportMixbers.addEventListener(
+  viewportKalbe.addEventListener(
     "resize",
     jagaPosisiHeader
   );
@@ -1196,10 +1196,10 @@ if (viewportMixbers) {
 const containerBeras = document.querySelector(".card.card-add");
 
 function jagaPosisiContainerBeras() {
-  if (!containerBeras || !viewportMixbers) return;
+  if (!containerBeras || !viewportKalbe) return;
   
-  const offsetAtas = viewportMixbers.offsetTop;
-  const tinggiViewport = viewportMixbers.height;
+  const offsetAtas = viewportKalbe.offsetTop;
+  const tinggiViewport = viewportKalbe.height;
   
   containerBeras.style.transform =
     `translate3d(0, ${offsetAtas}px, 0)`;
@@ -1214,13 +1214,13 @@ function jagaPosisiContainerBeras() {
   containerBeras.style.minHeight = "0";
 }
 
-if (viewportMixbers) {
-  viewportMixbers.addEventListener(
+if (viewportKalbe) {
+  viewportKalbe.addEventListener(
     "scroll",
     jagaPosisiContainerBeras
   );
   
-  viewportMixbers.addEventListener(
+  viewportKalbe.addEventListener(
     "resize",
     jagaPosisiContainerBeras
   );
@@ -1241,10 +1241,10 @@ const parentAsliTombol = areaTombolTambah.parentNode;
 const posisiAsliTombol = areaTombolTambah.nextSibling;
 
 function aturTombolTambahKeyboard() {
-  if (!areaTombolTambah || !viewportMixbers) return;
+  if (!areaTombolTambah || !viewportKalbe) return;
   
   const keyboardTerbuka =
-    viewportMixbers.height < window.innerHeight - 150;
+    viewportKalbe.height < window.innerHeight - 150;
   
   if (keyboardTerbuka) {
     
@@ -1256,7 +1256,7 @@ function aturTombolTambahKeyboard() {
     areaTombolTambah.classList.add("keyboard-aktif");
     
     const posisiAtas =
-      viewportMixbers.offsetTop + viewportMixbers.height + 8;
+      viewportKalbe.offsetTop + viewportKalbe.height + 8;
     
     areaTombolTambah.style.setProperty(
       "--posisi-tombol-keyboard",
@@ -1281,13 +1281,13 @@ function aturTombolTambahKeyboard() {
   }
 }
 
-if (viewportMixbers) {
-  viewportMixbers.addEventListener(
+if (viewportKalbe) {
+  viewportKalbe.addEventListener(
     "resize",
     aturTombolTambahKeyboard
   );
   
-  viewportMixbers.addEventListener(
+  viewportKalbe.addEventListener(
     "scroll",
     aturTombolTambahKeyboard
   );
@@ -1302,9 +1302,9 @@ if (viewportMixbers) {
    NAVIGASI TOMBOL KEMBALI ANDROID
 ================================= */
 
-// Tandai halaman awal Mixbers
+// Tandai halaman awal App Kalbe
 history.replaceState(
-  { mixbersView: "awal" },
+  { kalbeView: "awal" },
   "",
   location.href
 );
@@ -1312,7 +1312,7 @@ history.replaceState(
 // Buka halaman Riwayat
 function bukaRiwayatDenganHistory() {
   history.pushState(
-    { mixbersView: "riwayat" },
+    { kalbeView: "riwayat" },
     "",
     location.href
   );
@@ -1323,7 +1323,7 @@ function bukaRiwayatDenganHistory() {
 // Buka Detail Mixing
 function bukaDetailDenganHistory(id) {
   history.pushState(
-    { mixbersView: "detail" },
+    { kalbeView: "detail" },
     "",
     location.href
   );
@@ -1334,7 +1334,7 @@ function bukaDetailDenganHistory(id) {
 // Deteksi tombol kembali Android
 window.addEventListener("popstate", function(e) {
 
-  const halaman = e.state?.mixbersView || "awal";
+  const halaman = e.state?.kalbeView || "awal";
 
   // Kembali ke halaman awal
   if (halaman === "awal") {
@@ -1358,7 +1358,7 @@ window.addEventListener("popstate", function(e) {
 
 
 /* =================================
-   INSTAL APLIKASI MIXBERS
+   INSTAL APLIKASI APP KALBE
 ================================= */
 
 const btnInstal = document.getElementById("btnInstal");
@@ -1390,8 +1390,8 @@ btnInstal.addEventListener("click", async function() {
 
   if (sudahTerinstal()) {
     alertCustom(
-      "MixBers Sudah Terpasang",
-      "Aplikasi MixBers sudah tersedia di perangkat Anda.",
+      "App Kalbe Sudah Terpasang",
+      "Aplikasi Kalbe sudah tersedia di perangkat Anda.",
       false,
       "info"
     );
@@ -1400,7 +1400,7 @@ btnInstal.addEventListener("click", async function() {
 
   if (deteksiPerangkatIOS()) {
     alertCustom(
-      "Instal MixBers di iPhone",
+      "Instal App Kalbe di iPhone",
       "1. Buka menu Bagikan di Safari.\n\n2. Pilih Tambahkan ke Layar Utama.\n\n3. Aktifkan Buka sebagai App jika tersedia.\n\n4. Tekan Tambahkan.",
       false,
       "info"
@@ -1410,7 +1410,7 @@ btnInstal.addEventListener("click", async function() {
 
   if (!promptInstal) {
     alertCustom(
-      "Instal MixBers",
+      "Instal App Kalbe",
       "Silakan gunakan menu instalasi pada browser Anda.",
       false,
       "info"
@@ -1437,7 +1437,7 @@ window.addEventListener("appinstalled", function() {
 
   alertCustom(
     "Instalasi Berhasil",
-    "MixBers berhasil dipasang di perangkat Anda!",
+    "App Kalbe berhasil dipasang di perangkat Anda!",
     false,
     "berhasil"
   );
@@ -1521,9 +1521,9 @@ btnSimpanPengaturan.addEventListener("click", function() {
   beratKarung = berat;
   bagiRataLiter = nilaiLiter;
 
-  localStorage.setItem("mixbersBiayaTambahan", biayaTambahan);
-  localStorage.setItem("mixbersBeratKarung", beratKarung);
-  localStorage.setItem("mixbersBagiRataLiter", bagiRataLiter);
+  localStorage.setItem("kalbeBiayaTambahan", biayaTambahan);
+  localStorage.setItem("kalbeBeratKarung", beratKarung);
+  localStorage.setItem("kalbeBagiRataLiter", bagiRataLiter);
 
   modalPengaturan.classList.remove("aktif");
 
@@ -1540,8 +1540,8 @@ btnBagikanAplikasi.addEventListener("click", async function() {
   menuDropdown.classList.remove("aktif");
 
   const dataBagikan = {
-    title: "App MixBers",
-    text: "Coba aplikasi MixBers! Aplikasi praktis untuk menghitung modal beras mudah dan praktis.",
+    title: "App Kalbe",
+    text: "Coba aplikasi Kalbe! Aplikasi praktis untuk menghitung modal beras mudah dan praktis.",
     url: window.location.href
   };
 
@@ -1553,7 +1553,7 @@ btnBagikanAplikasi.addEventListener("click", async function() {
 
       alertCustom(
         "Berhasil",
-        "Link aplikasi MixBers berhasil disalin. Silakan bagikan kepada teman Anda.",
+        "Link aplikasi Kalbe berhasil disalin. Silakan bagikan kepada teman Anda.",
         false,
         "berhasil"
       );
@@ -1575,15 +1575,15 @@ btnBagikanAplikasi.addEventListener("click", async function() {
 btnDukungan.addEventListener("click", async () => {
   const lanjut = await alertCustom(
     "Dukungan Anda",
-    `Dukung Pengembangan MixBers❤️
+    `Dukung Pengembangan App Kalbe❤️
     
-    MixBers dibuat untuk membantu Anda menghitung modal beras campuran dengan lebih mudah, praktis, dan efisien.
+    App Kalbe dibuat untuk membantu Anda menghitung modal beras campuran dengan lebih mudah, praktis, dan efisien.
 
-    Aplikasi ini dapat digunakan secara gratis.Jika MixBers bermanfaat dan membantu pekerjaan Anda, Anda dapat memberikan dukungan secara sukarela untuk membantu pengembangan dan pemeliharaan aplikasi ini.
+    Aplikasi ini dapat digunakan secara gratis.Jika App Kalbe bermanfaat dan membantu pekerjaan Anda, Anda dapat memberikan dukungan secara sukarela untuk membantu pengembangan dan pemeliharaan aplikasi ini.
 
-    Tidak ada kewajiban untuk berdonasi.Dukungan sekecil apa pun sangat berarti dan menjadi penyemangat untuk terus mengembangkan Mixbers agar semakin baik.
+    Tidak ada kewajiban untuk berdonasi.Dukungan sekecil apa pun sangat berarti dan menjadi penyemangat untuk terus mengembangkan App Kalbe agar semakin baik.
 
-    Terima kasih telah menggunakan Mixbers dan menjadi bagian dari perjalanan pengembangannya🙏`,
+    Terima kasih telah menggunakan App Kalbe dan menjadi bagian dari perjalanan pengembangannya🙏`,
     true,
     "info"
   );
@@ -1778,7 +1778,7 @@ tombolKalkulator.addEventListener("click", function(e) {
 document.addEventListener("DOMContentLoaded", async function() {
   
   const terakhirKonfirmasi = Number(
-    localStorage.getItem("mixbersKonfirmasiRiwayat") || 0
+    localStorage.getItem("kalbeKonfirmasiRiwayat") || 0
   );
   
   const tujuhHari = 7 * 24 * 60 * 60 * 1000;
@@ -1796,7 +1796,7 @@ document.addEventListener("DOMContentLoaded", async function() {
   
   // Simpan waktu konfirmasi, baik OK maupun Batal
   localStorage.setItem(
-    "mixbersKonfirmasiRiwayat",
+    "kalbeKonfirmasiRiwayat",
     Date.now()
   );
   
