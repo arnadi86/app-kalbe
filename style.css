@@ -297,18 +297,16 @@ input:focus {
   min-height: 0;
   max-height: none;
   height: auto;
-  
   overflow-y: auto;
   overscroll-behavior: contain;
-  
   border: 10px solid white;
   border-left: 0;
   border-right: 0;
   border-radius: 8px;
   padding: 1px 0;
-  
   position: relative;
   box-shadow: 0 0 0 1px var(--border);
+  margin-bottom: 8px;
 }
 
 /* BUTTON */
@@ -333,7 +331,7 @@ button {
   height: 44px;
   background: var(--biru);
   color: var(--putih);
-  border-radius: 9px;
+  border-radius: 0 0 8px 8px;
   font-size: 16px;
 }
 
