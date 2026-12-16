@@ -1,4 +1,4 @@
-const CACHE_NAME = "kalbe-v1.0.8";
+const CACHE_NAME = "kalbe-v1.0.9";
 const CACHE_PREFIX = "kalbe-";
 
 const FILES_TO_CACHE = [
@@ -25,7 +25,7 @@ self.addEventListener("install", event => {
     (async () => {
       const cache = await caches.open(CACHE_NAME);
       await cache.addAll(FILES_TO_CACHE);
-      await self.skipWaiting();
+      //await self.skipWaiting();
     })()
   );
 });
@@ -93,4 +93,11 @@ self.addEventListener("fetch", event => {
       }
     })()
   );
+});
+
+// AKTIFKAN UPDATE ATAS PERMINTAAN PENGGUNA
+self.addEventListener("message", event => {
+  if (event.data === "AKTIFKAN_UPDATE") {
+    self.skipWaiting();
+  }
 });

@@ -1444,28 +1444,6 @@ window.addEventListener("appinstalled", function() {
 
 });
 
-
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", async () => {
-    try {
-      const registrasi = await navigator.serviceWorker.register("./sw.js");
-
-      console.log("Service Worker berhasil didaftarkan!");
-
-      if (registrasi.installing) {
-        console.log("Service Worker sedang diinstal.");
-      } else if (registrasi.waiting) {
-        console.log("Service Worker menunggu aktivasi.");
-      } else if (registrasi.active) {
-        console.log("Service Worker sudah aktif.");
-      }
-
-    } catch (error) {
-      console.error("Service Worker gagal:", error);
-    }
-  });
-}
-
 btnTentang.addEventListener("click", function() {
   menuDropdown.classList.remove("aktif");
   modalTentang.classList.add("aktif");
@@ -1835,3 +1813,81 @@ document.addEventListener("DOMContentLoaded", async function() {
   btnRiwayat.click();
   
 });
+
+/*
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", async () => {
+    try {
+      const registrasi = await navigator.serviceWorker.register("./sw.js");
+      
+      console.log("Service Worker berhasil didaftarkan!");
+      
+      if (registrasi.installing) {
+        console.log("Service Worker sedang diinstal.");
+      } else if (registrasi.waiting) {
+        console.log("Service Worker menunggu aktivasi.");
+      } else if (registrasi.active) {
+        console.log("Service Worker sudah aktif.");
+      }
+      
+    } catch (error) {
+      console.error("Service Worker gagal:", error);
+    }
+  });
+}
+*/
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", async () => {
+    try {
+      const registrasi = await navigator.serviceWorker.register("./sw.js");
+
+      console.log("Service Worker berhasil didaftarkan!");
+
+      // Periksa pembaruan saat aplikasi dibuka
+      registrasi.update();
+
+      // Pantau jika ditemukan Service Worker baru
+      registrasi.addEventListener("updatefound", () => {
+        const swBaru = registrasi.installing;
+
+        if (!swBaru) return;
+
+        swBaru.addEventListener("statechange", async () => {
+          if (
+            swBaru.state === "installed" &&
+            navigator.serviceWorker.controller
+          ) {
+
+            const konfirmasi = await alertCustom(
+              "Pembaruan Tersedia",
+              "Versi terbaru KALBE sudah tersedia. Apakah Anda ingin memperbarui aplikasi sekarang?",
+              true,
+              "konfirmasi"
+            );
+
+            if (konfirmasi) {
+              swBaru.postMessage("AKTIFKAN_UPDATE");
+            }
+          }
+        });
+      });
+
+      // Pantau aktivasi Service Worker baru
+      let sudahReload = false;
+
+      navigator.serviceWorker.addEventListener(
+        "controllerchange",
+        () => {
+          if (sudahReload) return;
+
+          sudahReload = true;
+          window.location.reload();
+        }
+      );
+
+    } catch (error) {
+      console.error("Service Worker gagal:", error);
+    }
+  });
+}
