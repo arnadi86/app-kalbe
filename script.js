@@ -1775,6 +1775,36 @@ tombolKalkulator.addEventListener("click", function(e) {
   }
 });
 
+document.addEventListener("copy", e => {
+  e.preventDefault();
+});
+
+document.addEventListener("cut", e => {
+  e.preventDefault();
+});
+
+document.addEventListener("paste", e => {
+  if (!e.target.matches("input, textarea")) {
+    e.preventDefault();
+  }
+});
+
+document.addEventListener("contextmenu", function(e) {
+  if (!e.target.matches("input, textarea")) {
+    e.preventDefault();
+  }
+});
+
+document.addEventListener("keydown", function(e) {
+  if (
+    e.key === "F5" ||
+    ((e.ctrlKey || e.metaKey) &&
+      e.key.toLowerCase() === "r")
+  ) {
+    e.preventDefault();
+  }
+});
+
 document.addEventListener("DOMContentLoaded", async function() {
   
   const terakhirKonfirmasi = Number(

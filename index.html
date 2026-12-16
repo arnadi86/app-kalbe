@@ -122,20 +122,18 @@
       <section class="card card-add">
   
         <div class="section-header">
-          <h2>Daftar Beras</h2>
+          <div class="form-tujuan">
+            <input
+              type="text"
+              id="tujuanMixing"
+              placeholder="Contoh: Ketengan 12.000"
+              autocomplete="off"
+            >
+          </div>
   
           <span id="jumlahJenis">0 jenis</span>
         </div>
-        
-        <div class="form-tujuan">
-          <input
-            type="text"
-            id="tujuanMixing"
-            placeholder="Contoh: Ketengan 12.000"
-            autocomplete="off"
-          >
-        </div>
-  
+
         <div id="daftarBeras"></div>
         
         <div class="btn-tambah">
@@ -298,7 +296,7 @@
   
         <div class="form-pengaturan">
           <label for="inputBeratKarung">
-            Bagi Rata (Liter)
+            Isi per Karung (Liter)
           </label>
           <input
             type="number"
