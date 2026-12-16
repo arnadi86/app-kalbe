@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "KALBE - Kalkulator Beras",
-  "short_name": "KALBE",
-  "description": "KALBE - Aplikasi kalkulator perhitungan modal beras yang praktis, mudah, dan akurat. Data dikelola dan disimpan secara lokal di perangkat.",
+  "name": "App Kalbe - Kalkulator Beras",
+  "short_name": "App Kalbe",
+  "description": "App Kalbe - Aplikasi kalkulator perhitungan modal beras yang praktis, mudah, dan akurat. Data dikelola dan disimpan secara lokal di perangkat.",
   "lang": "id-ID",
   "dir": "ltr",
   "start_url": "./index.html",
