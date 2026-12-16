@@ -481,21 +481,22 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
 .riwayat-header h2 {
-  font-size: 18px;
+  font-size: 20px;
+  color: var(--teks);
 }
 
 #btnKembali {
   padding: 0 14px;
-  border-radius: 8px;
   height: 40px;
   border-radius: 10px;
   background: white;
   color: var(--teks);
-  font-size: 16px;
+  font-size: 20px;
+  color: var(--teks);
 }
 
 .item-riwayat {
@@ -552,7 +553,7 @@ button {
   inset: 0;
   z-index: 300;
   background: var(--background);
-  padding: 20px 16px;
+  padding: 16px;
   overflow-y: auto;
 }
 

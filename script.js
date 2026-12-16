@@ -367,7 +367,7 @@ menuDropdown.querySelectorAll("button").forEach(button => {
 // ===================================
 
 btnHitungUlang.addEventListener("click", async function() {
-  const oke = await alertCustom("Peringatan", "Jika klik lanjut maka perhitungan mixing akan kembali ke kondisi awal!", true, "peringatan");
+  const oke = await alertCustom("Peringatan", "Jika klik lanjut maka perhitungan saat ini akan kembali ke kondisi awal!", true, "peringatan");
   
   if (!oke) return;
   
@@ -388,7 +388,7 @@ btnSimpanMixing.addEventListener("click", async function() {
   const tujuanMixing = inputTujuanMixing.value.trim();
 
   if (!tujuanMixing) {
-    const oke = await alertCustom("Perhatian", "Nama beras mixing wajib diisi!", false, "peringatan");
+    const oke = await alertCustom("Perhatian", "Nama atau tujuan wajib diisi!", false, "peringatan");
     if (!oke) return;
     inputTujuanMixing.focus();
     return;
@@ -516,15 +516,15 @@ btnSimpanMixing.addEventListener("click", async function() {
     alertCustom(
       "Berhasil",
       sedangEdit ?
-      "Riwayat Mixing berhasil diperbarui!" :
-      "Mixing berhasil disimpan!",
+      "Data hitungan berhasil diperbarui!" :
+      "Data hitungan berhasil disimpan!",
       false,
       "berhasil"
     );
   };
 
   transaksi.onerror = function() {
-    alertCustom("Gagal", "Gagal menyimpan Mixing.", false, "error");
+    alertCustom("Gagal", "Gagal menyimpan data hitungan.", false, "error");
     console.error(transaksi.error);
   };
 
@@ -557,7 +557,7 @@ function tampilkanRiwayat() {
       daftarRiwayat.innerHTML = `
         <div class="kosong-riwayat">
           <i class="fa-solid fa-clock-rotate-left"></i>
-          <p>Belum ada riwayat Mixing</p>
+          <p>Belum ada data hitungan</p>
         </div>
       `;
       return;
@@ -675,7 +675,7 @@ function tampilkanDetailRiwayat(id) {
     
     isiDetailRiwayat.innerHTML = `
       <div class="detail-card">
-        <h3>Informasi Mixing</h3>
+        <h3>Informasi Data</h3>
         <div class="detail-total">
           <span>Digunakan untuk</span>
           <strong>${escapeHTML(item.tujuanMixing || "-")}</strong>
@@ -878,12 +878,12 @@ function tampilkanDetailRiwayat(id) {
         if (navigator.share) {
           try {
             await navigator.share({
-              title: "Hasil Mixing App Kalbe",
+              title: "Hasil Hitungan App Kalbe",
               text: teksLaporan
             });
           } catch (error) {
             if (error.name !== "AbortError") {
-              alertCustom("Gagal", "Gagal membagikan hasil Mixing.", false, "error");
+              alertCustom("Gagal", "Gagal membagikan hasil hitungan.", false, "error");
               console.error(error);
             }
           }
@@ -899,7 +899,7 @@ function tampilkanDetailRiwayat(id) {
     document.getElementById("btnHapusRiwayat").addEventListener("click", async function() {
   
       const yakin = await alertCustom(
-        "Konfirmasi Hapus", "Apakah kamu yakin ingin menghapus riwayat Mixing ini?", true, "hapus"
+        "Konfirmasi Hapus", "Apakah kamu yakin ingin menghapus data hitungan ini?", true, "hapus"
       );
   
       if (!yakin) return;
@@ -919,11 +919,11 @@ function tampilkanDetailRiwayat(id) {
         // Perbarui daftar riwayat
         tampilkanRiwayat();
         
-        alertCustom("Berhasil", "Riwayat Mixing berhasil dihapus.", false, "berhasil");
+        alertCustom("Berhasil", "Data hitungan berhasil dihapus.", false, "berhasil");
       };
   
       transaksi.onerror = function() {
-        alertCustom("Gagal", "Gagal menghapus riwayat Mixing.", false, "error");
+        alertCustom("Gagal", "Gagal menghapus data hitungan.", false, "error");
         console.error(transaksi.error);
       };
   
@@ -998,7 +998,7 @@ function tampilkanHasilPencarian() {
     daftarRiwayat.innerHTML = `
       <div class="kosong-riwayat">
         <i class="fa-solid fa-magnifying-glass"></i>
-        <p>Riwayat Mixing tidak ditemukan</p>
+        <p>Data hitungan tidak ditemukan</p>
       </div>
     `;
     return;
@@ -1789,7 +1789,7 @@ document.addEventListener("DOMContentLoaded", async function() {
   
   const oke = await alertCustom(
     "Konfirmasi",
-    "Tetap di halaman utama atau lanjut ke riwayat mixing?",
+    "Tetap di halaman utama atau lanjut ke data tersimpan?",
     true,
     "info"
   );
