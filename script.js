@@ -1100,7 +1100,14 @@ function buatLaporanMixing(item) {
 // CUSTOM ALERT APP KALBE
 // =================================
 
-function alertCustom(judul, pesan, konfirmasi = false, jenis = "info") {
+function alertCustom(
+  judul,
+  pesan,
+  konfirmasi = false,
+  jenis = "info",
+  teksTombolOK = null,
+  teksTombolBatal = null
+) {
 
   return new Promise(resolve => {
 
@@ -1126,11 +1133,15 @@ function alertCustom(judul, pesan, konfirmasi = false, jenis = "info") {
 
     // Atur tombol
     btnAlertBatal.style.display = konfirmasi ? "block" : "none";
+
+    btnAlertOK.textContent =
+      teksTombolOK || (konfirmasi ? "Lanjut" : "Mengerti");
     
-    btnAlertOK.textContent = konfirmasi ? "Lanjut" : "Mengerti";
+    btnAlertBatal.textContent =
+      teksTombolBatal || "Batal";
 
     btnAlertOK.style.background =
-    jenis === "hapus" ? "#dc2626" : "#1688c9";
+      jenis === "hapus" ? "#dc2626" : "#1688c9";
 
     modalAlert.classList.add("aktif");
   });
@@ -1814,68 +1825,108 @@ document.addEventListener("DOMContentLoaded", async function() {
   
 });
 
-/*
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", async () => {
     try {
       const registrasi = await navigator.serviceWorker.register("./sw.js");
-      
+
       console.log("Service Worker berhasil didaftarkan!");
-      
-      if (registrasi.installing) {
-        console.log("Service Worker sedang diinstal.");
-      } else if (registrasi.waiting) {
-        console.log("Service Worker menunggu aktivasi.");
-      } else if (registrasi.active) {
-        console.log("Service Worker sudah aktif.");
+
+      let modalPembaruanMuncul = false;
+      let sudahReload = false;
+
+      // Mengambil identitas versi Service Worker
+      function ambilVersi(sw) {
+        return new Promise(resolve => {
+          if (!sw) return resolve(null);
+
+          const kanal = new MessageChannel();
+
+          kanal.port1.onmessage = event => {
+            resolve(event.data);
+            kanal.port1.close();
+          };
+
+          sw.postMessage("CEK_VERSI", [kanal.port2]);
+
+          setTimeout(() => resolve(null), 2000);
+        });
       }
-      
-    } catch (error) {
-      console.error("Service Worker gagal:", error);
-    }
-  });
-}
-*/
 
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", async () => {
-    try {
-      const registrasi = await navigator.serviceWorker.register("./sw.js");
+      // Menawarkan pembaruan
+      async function tawarkanPembaruan(swBaru) {
+        if (modalPembaruanMuncul || !swBaru) return;
 
-      console.log("Service Worker berhasil didaftarkan!");
+        const versiBaru = await ambilVersi(swBaru);
+        if (!versiBaru) return;
 
-      // Periksa pembaruan saat aplikasi dibuka
-      registrasi.update();
+        const versiDitawarkan =
+          localStorage.getItem("kalbeVersiDitawarkan");
 
-      // Pantau jika ditemukan Service Worker baru
+        const tanggalDitolak =
+          localStorage.getItem("kalbeTanggalDitolak");
+
+        const hariIni = new Date().toLocaleDateString("en-CA");
+
+        // Versi berbeda berarti pembaruan baru
+        const pembaruanBaru = versiDitawarkan !== versiBaru;
+
+        // Jika versi sama dan sudah ditolak hari ini, jangan tampilkan
+        if (
+          !pembaruanBaru &&
+          tanggalDitolak === hariIni
+        ) {
+          return;
+        }
+
+        modalPembaruanMuncul = true;
+
+        localStorage.setItem("kalbeVersiDitawarkan", versiBaru);
+
+        const konfirmasi = await alertCustom(
+          "Pembaruan Tersedia",
+          "Versi terbaru App Kalbe v1.0.10 sudah tersedia. Apakah Anda ingin memperbarui aplikasi sekarang?",
+          true,
+          "konfirmasi",
+          "Perbarui",
+          "Nanti Saja"
+        );
+
+        modalPembaruanMuncul = false;
+
+        if (konfirmasi) {
+          localStorage.removeItem("kalbeTanggalDitolak");
+          swBaru.postMessage("AKTIFKAN_UPDATE");
+        } else {
+          localStorage.setItem("kalbeTanggalDitolak", hariIni);
+        }
+      }
+
+      // Periksa pembaruan yang sudah menunggu
+      if (registrasi.waiting) {
+        await tawarkanPembaruan(registrasi.waiting);
+      }
+
+      // Periksa pembaruan dari server
+      await registrasi.update();
+
+      // Pantau Service Worker baru
       registrasi.addEventListener("updatefound", () => {
         const swBaru = registrasi.installing;
 
         if (!swBaru) return;
 
-        swBaru.addEventListener("statechange", async () => {
+        swBaru.addEventListener("statechange", () => {
           if (
             swBaru.state === "installed" &&
             navigator.serviceWorker.controller
           ) {
-
-            const konfirmasi = await alertCustom(
-              "Pembaruan Tersedia",
-              "Versi terbaru KALBE sudah tersedia. Apakah Anda ingin memperbarui aplikasi sekarang?",
-              true,
-              "konfirmasi"
-            );
-
-            if (konfirmasi) {
-              swBaru.postMessage("AKTIFKAN_UPDATE");
-            }
+            tawarkanPembaruan(swBaru);
           }
         });
       });
 
-      // Pantau aktivasi Service Worker baru
-      let sudahReload = false;
-
+      // Pantau aktivasi versi baru
       navigator.serviceWorker.addEventListener(
         "controllerchange",
         () => {

@@ -1,4 +1,4 @@
-const CACHE_NAME = "kalbe-v1.0.9";
+const CACHE_NAME = "kalbe-v1.0.10";
 const CACHE_PREFIX = "kalbe-";
 
 const FILES_TO_CACHE = [
@@ -97,7 +97,15 @@ self.addEventListener("fetch", event => {
 
 // AKTIFKAN UPDATE ATAS PERMINTAAN PENGGUNA
 self.addEventListener("message", event => {
+  
+  // Mengirim informasi versi
+  if (event.data === "CEK_VERSI") {
+    event.ports[0]?.postMessage(CACHE_NAME);
+  }
+  
+  // Mengaktifkan pembaruan
   if (event.data === "AKTIFKAN_UPDATE") {
     self.skipWaiting();
   }
+  
 });
