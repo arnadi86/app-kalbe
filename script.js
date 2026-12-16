@@ -768,12 +768,12 @@ function tampilkanDetailRiwayat(id) {
 
       <div class="detail-hasil">
         <span>Modal per kilo</span>
-        <strong>${formatRupiah(item.modalPerKg || 0)}/kg</strong>
+        <strong>${formatRupiah(item.modalPerKg || 0)}</strong>
       </div>
       
       <div class="detail-hasil liter">
         <span>Modal per liter</span>
-        <strong>${formatRupiah(item.modalPerLt || 0)}/lt</strong>
+        <strong>${formatRupiah(item.modalPerLt || 0)}</strong>
       </div>
       
       <div class="aksi-detail">
