@@ -1194,7 +1194,7 @@ if (viewportMixbers) {
 /* =================================
    NAVIGASI TOMBOL KEMBALI ANDROID
 ================================= */
-
+/*
 // Tandai halaman awal Mixbers
 history.replaceState(
   { mixbersView: "awal" },
@@ -1248,7 +1248,131 @@ window.addEventListener("popstate", function(e) {
   }
 
 });
+*/
 
+// ===================================
+// NAVIGASI HISTORY MIXBERS
+// ===================================
+
+let halamanAktif = "awal";
+
+// Tandai halaman awal
+history.replaceState(
+  { mixbersView: "awal" },
+  "",
+  location.href
+);
+
+// Buat lapisan pengaman tombol Back
+history.pushState(
+  { mixbersView: "awal", guard: true },
+  "",
+  location.href
+);
+
+
+// ===================================
+// TOMBOL BACK ANDROID
+// ===================================
+
+window.addEventListener("popstate", async function(e) {
+
+  const halaman = e.state?.mixbersView || "awal";
+
+  // Kembali ke halaman awal
+  if (halaman === "awal") {
+
+    modalDetailRiwayat.classList.remove("aktif");
+    halamanRiwayat.classList.remove("aktif");
+
+    // Jika berasal dari halaman lain, pasang kembali pengaman
+    if (halamanAktif !== "awal") {
+
+      halamanAktif = "awal";
+
+      history.pushState(
+        { mixbersView: "awal", guard: true },
+        "",
+        location.href
+      );
+
+      return;
+    }
+
+    // Jika sudah di halaman awal, konfirmasi keluar
+    const keluar = await alertCustom(
+      "Keluar dari Mixbers?",
+      "Apakah kamu yakin ingin keluar dari aplikasi?",
+      true,
+      "konfirmasi"
+    );
+
+    if (keluar) {
+      history.back();
+    } else {
+      history.pushState(
+        { mixbersView: "awal", guard: true },
+        "",
+        location.href
+      );
+    }
+  }
+
+  // Kembali dari detail ke riwayat
+  else if (halaman === "riwayat") {
+
+    modalDetailRiwayat.classList.remove("aktif");
+    halamanRiwayat.classList.add("aktif");
+
+    halamanAktif = "riwayat";
+  }
+
+  // Tetap berada di detail
+  else if (halaman === "detail") {
+
+    halamanRiwayat.classList.add("aktif");
+    modalDetailRiwayat.classList.add("aktif");
+
+    halamanAktif = "detail";
+  }
+
+});
+
+
+// ===================================
+// BUKA HALAMAN RIWAYAT
+// ===================================
+
+function bukaRiwayatDenganHistory() {
+
+  history.pushState(
+    { mixbersView: "riwayat" },
+    "",
+    location.href
+  );
+
+  halamanAktif = "riwayat";
+
+  halamanRiwayat.classList.add("aktif");
+}
+
+
+// ===================================
+// BUKA DETAIL MIXING
+// ===================================
+
+function bukaDetailDenganHistory(id) {
+
+  history.pushState(
+    { mixbersView: "detail" },
+    "",
+    location.href
+  );
+
+  halamanAktif = "detail";
+
+  tampilkanDetailRiwayat(id);
+}
 
 /* =================================
    INSTAL APLIKASI MIXBERS
