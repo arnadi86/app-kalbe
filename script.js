@@ -477,8 +477,6 @@ btnSimpanMixing.addEventListener("click", async function() {
     modalPerKg: modalKg,
     modalPerLt: modalLt
   };
-  
-  console.log("dataMixing:", dataMixing)
 
   // Simpan ke IndexedDB
   const sedangEdit = modeEditRiwayat;
@@ -498,13 +496,17 @@ btnSimpanMixing.addEventListener("click", async function() {
 
   transaksi.oncomplete = function() {
     
+    if (sedangEdit) {
+      tampilkanDetailRiwayat(idRiwayatDiedit);
+    } else {
+      btnRiwayat.click();
+    }
+    
     modeEditRiwayat = false;
     idRiwayatDiedit = null;
     tanggalRiwayatDiedit = null;
     
     resetFormMixing();
-    
-    btnRiwayat.click();
     
     btnSimpanMixing.innerHTML = `
       <i class="fa-solid fa-floppy-disk"></i>
@@ -653,7 +655,7 @@ function tampilkanDetailRiwayat(id) {
     const daftarBerasHTML = item.daftarBeras.map((beras, index) => `
       <div class="detail-beras">
         <div class="nama">
-          ${index + 1}. ${escapeHTML(beras.nama)} x ${beras.jumlah}
+          ${index + 1}. ${escapeHTML(beras.nama)} (${beras.jumlah})
         </div>
         <div class="rincian">
           ${formatRupiah(beras.harga).replace(/^Rp\s/, "")} x ${beras.jumlah} = ${formatRupiah(beras.subtotal)}
@@ -1664,4 +1666,35 @@ tombolKalkulator.addEventListener("click", function(e) {
       masukkanAngka(".");
       break;
   }
+});
+
+document.addEventListener("DOMContentLoaded", async function() {
+  
+  const terakhirKonfirmasi = Number(
+    localStorage.getItem("mixbersKonfirmasiRiwayat") || 0
+  );
+  
+  const tujuhHari = 7 * 24 * 60 * 60 * 1000;
+  
+  if (Date.now() - terakhirKonfirmasi < tujuhHari) {
+    return;
+  }
+  
+  const oke = await alertCustom(
+    "Konfirmasi",
+    "Tetap di halaman utama atau lanjut ke riwayat mixing?",
+    true,
+    "info"
+  );
+  
+  // Simpan waktu konfirmasi, baik OK maupun Batal
+  localStorage.setItem(
+    "mixbersKonfirmasiRiwayat",
+    Date.now()
+  );
+  
+  if (!oke) return;
+  
+  btnRiwayat.click();
+  
 });

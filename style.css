@@ -173,7 +173,7 @@ body {
 }
 
 .card.card-add {
-  position: absolute;
+  position: fixed;
   top: 215px;
   right: 0;
   bottom: 0;
@@ -184,6 +184,7 @@ body {
   padding: 5px 10px 0;
   border-radius: 20px 20px 0 0;
   box-shadow: 0 -1px 1px #08080820;
+  background: var(--putih);
 }
 
 .card .col {
@@ -259,6 +260,8 @@ input:focus {
   border-left: 0;
   border-right: 0;
   border-radius: 8px;
+  padding: 1px 0;
+  position: relative;
   box-shadow: 0 0 0 1px var(--border);
 }
 
@@ -272,12 +275,11 @@ button {
 }
 
 .btn-tambah {
-  background: white;
+  background: transparent;
   position: fixed;
-  bottom: 0;
   left: 10px;
   right: 10px;
-  padding: 0 0 10px;
+  bottom: 8px;
 }
 
 #btnTambah {
