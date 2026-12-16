@@ -176,15 +176,55 @@ body {
   position: fixed;
   top: 215px;
   right: 0;
-  bottom: 0;
   left: 0;
-  min-height: calc(100dvh - 215px);
-  max-height: calc(100dvh - 215px);
-  overflow-y: auto;
+  bottom: auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: none;
+  overflow: hidden;
+  box-sizing: border-box;
   padding: 5px 10px 0;
   border-radius: 20px 20px 0 0;
   box-shadow: 0 -1px 1px #08080820;
   background: var(--putih);
+}
+.card-add>.section-header,
+.card-add>.form-tujuan,
+.card-add>.btn-tambah {
+  flex: 0 0 auto;
+}
+
+/* TOMBOL TAMBAH SAAT KEYBOARD MUNCUL */
+.btn-tambah.keyboard-aktif {
+  position: fixed!important;
+  left: auto!important;
+  right: 12px!important;
+  top: calc(var(--posisi-tombol-keyboard) - 60px)!important;
+  width: 40px!important;
+  height: 40px!important;
+  margin: 0!important;
+  padding: 0!important;
+  z-index: 99999;
+}
+
+.btn-tambah.keyboard-aktif button {
+  width: 40px!important;
+  min-width: 40px!important;
+  height: 40px!important;
+  min-height: 40px!important;
+  padding: 0!important;
+  margin: 0!important;
+  border-radius: 50%!important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0!important;
+}
+
+.btn-tambah.keyboard-aktif button i {
+  font-size: 15px;
+  margin: 0;
 }
 
 .card .col {
@@ -253,14 +293,20 @@ input:focus {
 }
 
 #daftarBeras {
-  min-height: calc(100dvh - 370px);
-  max-height: calc(100dvh - 370px);
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  height: auto;
+  
   overflow-y: auto;
+  overscroll-behavior: contain;
+  
   border: 10px solid white;
   border-left: 0;
   border-right: 0;
   border-radius: 8px;
   padding: 1px 0;
+  
   position: relative;
   box-shadow: 0 0 0 1px var(--border);
 }

@@ -1199,9 +1199,19 @@ function jagaPosisiContainerBeras() {
   if (!containerBeras || !viewportMixbers) return;
   
   const offsetAtas = viewportMixbers.offsetTop;
+  const tinggiViewport = viewportMixbers.height;
   
   containerBeras.style.transform =
     `translate3d(0, ${offsetAtas}px, 0)`;
+  
+  // Sesuaikan tinggi container dengan area layar yang terlihat
+  containerBeras.style.height =
+    `${Math.max(0, tinggiViewport - 215)}px`;
+  
+  containerBeras.style.maxHeight =
+    `${Math.max(0, tinggiViewport - 215)}px`;
+  
+  containerBeras.style.minHeight = "0";
 }
 
 if (viewportMixbers) {
@@ -1221,6 +1231,71 @@ if (viewportMixbers) {
   );
   
   jagaPosisiContainerBeras();
+}
+
+// TOMBOL TAMBAH BERAS SAAT KEYBOARD MUNCUL
+
+const areaTombolTambah = document.querySelector(".btn-tambah");
+
+const parentAsliTombol = areaTombolTambah.parentNode;
+const posisiAsliTombol = areaTombolTambah.nextSibling;
+
+function aturTombolTambahKeyboard() {
+  if (!areaTombolTambah || !viewportMixbers) return;
+  
+  const keyboardTerbuka =
+    viewportMixbers.height < window.innerHeight - 150;
+  
+  if (keyboardTerbuka) {
+    
+    // Pindahkan tombol ke body agar tidak terpotong card
+    if (areaTombolTambah.parentNode !== document.body) {
+      document.body.appendChild(areaTombolTambah);
+    }
+    
+    areaTombolTambah.classList.add("keyboard-aktif");
+    
+    const posisiAtas =
+      viewportMixbers.offsetTop + viewportMixbers.height + 8;
+    
+    areaTombolTambah.style.setProperty(
+      "--posisi-tombol-keyboard",
+      `${posisiAtas}px`
+    );
+    
+  } else {
+    
+    // Kembalikan tombol ke posisi HTML semula
+    areaTombolTambah.classList.remove("keyboard-aktif");
+    
+    areaTombolTambah.style.removeProperty(
+      "--posisi-tombol-keyboard"
+    );
+    
+    if (areaTombolTambah.parentNode !== parentAsliTombol) {
+      parentAsliTombol.insertBefore(
+        areaTombolTambah,
+        posisiAsliTombol
+      );
+    }
+  }
+}
+
+if (viewportMixbers) {
+  viewportMixbers.addEventListener(
+    "resize",
+    aturTombolTambahKeyboard
+  );
+  
+  viewportMixbers.addEventListener(
+    "scroll",
+    aturTombolTambahKeyboard
+  );
+  
+  window.addEventListener(
+    "resize",
+    aturTombolTambahKeyboard
+  );
 }
 
 /* =================================
