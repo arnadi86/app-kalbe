@@ -77,24 +77,24 @@
       <div class="hasil-card">
         <div class="ringkasan-mixing">
           <div>
-            <span>Total karung :</span>
-            <strong id="totalKarung">0</strong>
+            <span>Banding </span>
+            <strong id="totalKarung">0</strong> kali
           </div>
           
           <div>
-            <span>Modal per karung :</span>
-            <strong id="rataKarung">Rp0</strong>
+            <span>Modal </span>
+            <strong id="rataKarung">Rp 0</strong> /50kg
           </div>
         </div>
         
         <p class="label">Modal per kilo</p>
         <div class="hasil-mixing">
-          <h1 id="hasilModalKilo">Rp0</h1>
+          <h1 id="hasilModalKilo">Rp 0</h1>
         </div>
         
         <p class="label liter">Modal per liter</p>
         <div class="hasil-mixing">
-          <h1 id="hasilModalLiter">Rp0</h1>
+          <h1 id="hasilModalLiter">Rp 0</h1>
         </div>
         
         <div class="hasil-button">
@@ -150,22 +150,26 @@
     <!-- HALAMAN DATA TERSIMPAN -->
     <section id="halamanRiwayat" class="halaman-riwayat">
       
-      <div class="riwayat-header">
-        <h2>Data Tersimpan</h2>
-        
-        <button type="button" id="btnKembali">
-          <i class="fa-solid fa-arrow-left"></i>
-        </button>
-      </div>
+      <div class="box-header">
       
-      <div class="pencarian-riwayat">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <input
-          type="search"
-          id="inputCariRiwayat"
-          placeholder="Cari nama atau merek beras..."
-          autocomplete="off"
-        >
+        <div class="riwayat-header">
+          <h2>Data Tersimpan</h2>
+          
+          <button type="button" id="btnKembali">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+        </div>
+      
+        <div class="pencarian-riwayat">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input
+            type="search"
+            id="inputCariRiwayat"
+            placeholder="Cari nama atau merek beras..."
+            autocomplete="off"
+          >
+        </div>
+      
       </div>
       
       <div id="daftarRiwayat"></div>
@@ -173,11 +177,16 @@
     </section>
 
     <div id="modalDetailRiwayat" class="modal-detail-riwayat">
-      <div class="detail-header">
-        <h2>Detail Data</h2>
-        <button type="button" id="btnTutupDetail">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+      
+      <div class="box-header">
+      
+        <div class="detail-header">
+          <h2>Detail Data Tersimpan</h2>
+          <button type="button" id="btnTutupDetail">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      
       </div>
       
       <div id="isiDetailRiwayat"></div>

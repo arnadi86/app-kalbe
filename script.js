@@ -304,9 +304,9 @@ function hitungMixing() {
   totalKarung.textContent = jumlahKarung;
 
   if (jumlahKarung === 0 || berat <= 0) {
-    rataKarung.textContent = "Rp0";
-    hasilModalKilo.textContent = "Rp0";
-    hasilModalLiter.textContent = "Rp0";
+    rataKarung.textContent = "Rp 0";
+    hasilModalKilo.textContent = "Rp 0";
+    hasilModalLiter.textContent = "Rp 0";
     return;
   }
 
@@ -605,7 +605,9 @@ function tampilkanRiwayat() {
       
       elemen.dataset.id = item.id;
       elemen.style.cursor = "pointer";
-
+      
+      let banding = item.daftarBeras.map(beras => `${beras.jumlah}`).join(" &plus; ");
+      
       elemen.innerHTML = `
         <div class="tanggal">${tanggalFormat}</div>
       
@@ -627,7 +629,7 @@ function tampilkanRiwayat() {
         </div>
       
         <div class="info">
-          ${item.daftarBeras.length} jenis beras · ${item.totalKarung} karung
+          ${item.daftarBeras.length} jenis beras · ${item.totalKarung} kali { ${banding} }
         </div>
       `;
 
@@ -679,7 +681,7 @@ function tampilkanDetailRiwayat(id) {
     const daftarBerasHTML = item.daftarBeras.map((beras, index) => `
       <div class="detail-beras">
         <div class="nama">
-          ${index + 1}. ${escapeHTML(beras.nama)} (${beras.jumlah})
+          ${index + 1}. ${escapeHTML(beras.nama)} { ${beras.jumlah} }
         </div>
         <div class="rincian">
           ${formatRupiah(beras.harga).replace(/^Rp\s/, "")} x ${beras.jumlah} = ${formatRupiah(beras.subtotal)}
@@ -701,20 +703,20 @@ function tampilkanDetailRiwayat(id) {
       <div class="detail-card">
         <h3>Informasi Data</h3>
         <div class="detail-total">
-          <span>Digunakan untuk</span>
-          <strong>${escapeHTML(item.tujuanMixing || "-")}</strong>
-        </div>
-        <div class="detail-total">
           <span>Tanggal</span>
           <strong>${tanggalFormat.replace(" pukul", ",")}</strong>
+        </div>
+        <div class="detail-total">
+          <span>Digunakan untuk</span>
+          <strong>${escapeHTML(item.tujuanMixing || "-")}</strong>
         </div>
         <div class="detail-total">
           <span>Jumlah jenis beras</span>
           <strong>${item.daftarBeras.length} jenis</strong>
         </div>
         <div class="detail-total">
-          <span>Total karung</span>
-          <strong>${item.totalKarung} karung</strong>
+          <span>Total banding</span>
+          <strong>${item.totalKarung} kali</strong>
         </div>
       </div>
       
@@ -725,40 +727,28 @@ function tampilkanDetailRiwayat(id) {
           <thead>
             <tr>
               <th class="left">Berat</th>
-              <th class="center">Per Kilo</th>
-              <th class="center">Kemasan</th>
-              <th class="right">Per Karung</th>
+              <th class="right">Modal</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td class="left">5 kg</td>
-              <td class="center">${formatRupiah(item.modalPerKg).replace(/^Rp\s/, "")}</td>
-              <td class="center">3.000</td>
               <td class="right">${formatRupiah(Math.ceil(((item.modalPerKg * 5) + 3000) / 100) * 100).replace(/^Rp\s/, "")}</td>
             </tr>
             <tr>
               <td class="left">10 kg</td>
-              <td class="center">${formatRupiah(item.modalPerKg).replace(/^Rp\s/, "")}</td>
-              <td class="center">3.000</td>
               <td class="right">${formatRupiah(Math.ceil(((item.modalPerKg * 10) + 3000) / 100) * 100).replace(/^Rp\s/, "")}</td>
             </tr>
             <tr>
               <td class="left">20 kg</td>
-              <td class="center">${formatRupiah(item.modalPerKg).replace(/^Rp\s/, "")}</td>
-              <td class="center">4.000</td>
               <td class="right">${formatRupiah(Math.ceil(((item.modalPerKg * 20) + 4000) / 100) * 100).replace(/^Rp\s/, "")}</td>
             </tr>
             <tr>
               <td class="left">25 kg</td>
-              <td class="center">${formatRupiah(item.modalPerKg).replace(/^Rp\s/, "")}</td>
-              <td class="center">5.000</td>
               <td class="right">${formatRupiah(Math.ceil(((item.modalPerKg * 25) + 5000) / 100) * 100).replace(/^Rp\s/, "")}</td>
             </tr>
             <tr>
               <td class="left">50 kg</td>
-              <td class="center">${formatRupiah(item.modalPerKg).replace(/^Rp\s/, "")}</td>
-              <td class="center">-</td>
               <td class="right">${formatRupiah(Math.ceil(((item.totalModal / item.totalKarung) + item.biayaTambahan) / 100) * 100).replace(/^Rp\s/, "")}</td>
             </tr>
           </tbody>
@@ -779,6 +769,10 @@ function tampilkanDetailRiwayat(id) {
         <div class="detail-total">
           <span>Berat per karung</span>
           <strong>${item.beratKarung} kg</strong>
+        </div>
+        <div class="detail-total">
+          <span>Isi per karung</span>
+          <strong>${item.isiLiter} liter</strong>
         </div>
         <div class="detail-total">
           <span>Biaya tambahan</span>
@@ -1860,7 +1854,9 @@ document.addEventListener("DOMContentLoaded", async function() {
     "Konfirmasi",
     "Tetap di halaman utama atau lanjut ke data tersimpan?",
     true,
-    "info"
+    "info",
+    "Lanjut",
+    "Tetap"
   );
   
   // Simpan waktu konfirmasi, baik OK maupun Batal

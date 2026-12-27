@@ -223,6 +223,10 @@ textarea {
   font-size: 0!important;
 }
 
+.btn-tambah.keyboard-aktif #btnKalkulator i {
+  font-size: 20px;
+}
+
 .btn-tambah.keyboard-aktif button i {
   font-size: 15px;
   margin: 0;
@@ -334,15 +338,23 @@ button {
 }
 
 #btnKalkulator {
-  background: var(--biru);
-  color: var(--putih);
-  font-size: 16px;
+  background: #00000010;
+  color: #00000075;
+  text-shadow: 0 0 5px #ffffff;
+  font-size: 20px;
   width: 44px;
   height: 44px;
   position: absolute;
   border-radius: 50% 0 0 50%;
   bottom: 54px;
   right: 0;
+  box-shadow: -1px 1px 1px #00000050;
+}
+
+#btnKalkulator:active {
+  background: var(--biru);
+  color: var(--putih);
+  text-shadow: none;
 }
 
 #btnTambah {
@@ -354,7 +366,6 @@ button {
   font-size: 16px;
 }
 
-#btnKalkulator:active,
 #btnTambah:active {
   background: var(--biru-gelap);
 }
@@ -489,12 +500,19 @@ button {
   inset: 0;
   z-index: 200;
   background: var(--background);
-  padding: 16px;
+  padding: 0 16px 16px;
   overflow-y: auto;
 }
 
 .halaman-riwayat.aktif {
   display: block;
+}
+
+.box-header {
+  position: sticky;
+  top: 0;
+  background: var(--background);
+  padding: 16px 0;
 }
 
 .riwayat-header {
@@ -525,6 +543,10 @@ button {
   border-radius: 12px;
   margin-bottom: 10px;
   box-shadow: 0 2px 8px #00000008;
+}
+
+.item-riwayat:first-child {
+  margin-top: 5px;
 }
 
 .item-riwayat .tanggal {
@@ -573,7 +595,7 @@ button {
   inset: 0;
   z-index: 300;
   background: var(--background);
-  padding: 16px;
+  padding: 0 16px 16px;
   overflow-y: auto;
 }
 
@@ -585,7 +607,6 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 20px;
 }
 
 .detail-header h2 {
@@ -603,10 +624,14 @@ button {
 }
 
 .detail-card {
-  background: white;
+  background: var(--putih);
   padding: 16px;
   border-radius: 14px;
   margin-bottom: 14px;
+}
+
+.detail-card:first-child {
+  margin-top: 5px;
 }
 
 .detail-card h3 {
@@ -625,8 +650,8 @@ button {
 .detail-card table caption {
   background: var(--abu);
   color: var(--putih);
-  font-size: 16px;
-  font-weight: 650;
+  font-size: 14px;
+  font-weight: normal;
   padding: 6px;
 }
 
@@ -643,14 +668,15 @@ button {
 }
 
 .detail-card table th {
-  font-size: 15px;
-  padding: 6px;
+  font-size: 16px;
+  padding: 10px 20px;
   color: var(--teks);
+  font-weight: 850;
 }
 
 .detail-card table td {
   font-size: 15px;
-  padding: 4px 6px;
+  padding: 8px 20px;
   font-weight: 550;
 }
 
@@ -785,7 +811,6 @@ button {
   gap: 10px;
   height: 46px;
   padding: 0 14px;
-  margin-bottom: 16px;
   background: white;
   border: 1px solid var(--border);
   border-radius: 10px;
