@@ -1118,11 +1118,11 @@ function buatLaporanMixing(item) {
   
   teks += `* ${formatRupiah(item.rataKarung).replace(/^Rp\s/, "").trim()} ÷ ${item.beratKarung} kg\n`;
   
-  teks += `* *Modal /kilo* ${formatRupiah(item.modalPerKg).replace(/^Rp\s/, "").trim()}\n`;
+  teks += `* _Modal /kilo_ "${formatRupiah(item.modalPerKg).replace(/^Rp\s/, "").trim()}*\n`;
   
   teks += `* ${formatRupiah(item.rataKarung).replace(/^Rp\s/, "").trim()} ÷ ${item.isiLiter ? item.isiLiter : "60"} liter\n`;
   
-  teks += `* *Modal /liter* ${formatRupiah(item.modalPerLt).replace(/^Rp\s/, "").trim()}\n\n`;
+  teks += `* _Modal /liter_ "${formatRupiah(item.modalPerLt).replace(/^Rp\s/, "").trim()}*\n\n`;
   
   teks += `*Modal Karungan*\n`;
   
