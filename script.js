@@ -1118,11 +1118,11 @@ function buatLaporanMixing(item) {
   
   teks += `* ${formatRupiah(item.rataKarung).replace(/^Rp\s/, "").trim()} ÷ ${item.beratKarung} kg\n`;
   
-  teks += `* _Modal /kilo_ "${formatRupiah(item.modalPerKg).replace(/^Rp\s/, "").trim()}*\n`;
+  teks += `* _Modal /kilo_ *${formatRupiah(item.modalPerKg).replace(/^Rp\s/, "").trim()}*\n`;
   
   teks += `* ${formatRupiah(item.rataKarung).replace(/^Rp\s/, "").trim()} ÷ ${item.isiLiter ? item.isiLiter : "60"} liter\n`;
   
-  teks += `* _Modal /liter_ "${formatRupiah(item.modalPerLt).replace(/^Rp\s/, "").trim()}*\n\n`;
+  teks += `* _Modal /liter_ *${formatRupiah(item.modalPerLt).replace(/^Rp\s/, "").trim()}*\n\n`;
   
   teks += `*Modal Karungan*\n`;
   
@@ -1933,7 +1933,7 @@ if ("serviceWorker" in navigator) {
 
         const konfirmasi = await alertCustom(
           "Pembaruan Tersedia",
-          "Versi terbaru App Kalbe v1.0.10 sudah tersedia. Apakah Anda ingin memperbarui aplikasi sekarang?",
+          "Versi terbaru App Kalbe v1.0.14 sudah tersedia. Apakah Anda ingin memperbarui aplikasi sekarang?",
           true,
           "konfirmasi",
           "Perbarui",
