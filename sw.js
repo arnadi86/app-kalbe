@@ -1,4 +1,4 @@
-const CACHE_NAME = "kalbe-v1.0.14";
+const CACHE_NAME = "kalbe-v1.0.15";
 const CACHE_PREFIX = "kalbe-";
 
 const FILES_TO_CACHE = [
@@ -25,7 +25,6 @@ self.addEventListener("install", event => {
     (async () => {
       const cache = await caches.open(CACHE_NAME);
       await cache.addAll(FILES_TO_CACHE);
-      //await self.skipWaiting();
     })()
   );
 });

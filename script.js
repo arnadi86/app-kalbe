@@ -1002,7 +1002,6 @@ function resetFormMixing() {
   
   // Reset seluruh hasil perhitungan
   totalKarung.textContent = "0";
-  //totalPembelian.textContent = formatRupiah(0);
   rataKarung.textContent = formatRupiah(0);
   hasilModalKilo.textContent = formatRupiah(0);
   hasilModalLiter.textContent = formatRupiah(0);
@@ -1098,7 +1097,10 @@ function tampilkanHasilPencarian() {
 
 function buatLaporanMixing(item) {
   
-  let teks = `> *${item.tujuanMixing}*\n`;
+  const backtikBuka = "* ```";
+  const backtikTutup = "```";
+  
+  let teks = `# *${item.tujuanMixing}*\n`;
   
   item.daftarBeras.forEach((beras, index) => {
     
@@ -1106,35 +1108,35 @@ function buatLaporanMixing(item) {
       "" :
       " +";
     
-    teks += `* ${beras.nama} ${formatRupiah(beras.harga).replace(/^Rp\s/, "").trim()} x ${beras.jumlah}\n`;
+    teks += `${backtikBuka}${beras.nama} ${formatRupiah(beras.harga).replace(/^Rp\s/, "").trim()} x ${beras.jumlah}${backtikTutup}\n`;
     
   });
   
-  teks += `\n*Rincian Perhitungan*\n`;
+  teks += `\n# *Rincian Perhitungan*\n`;
   
-  teks += `* ${formatRupiah(item.totalModal).replace(/^Rp\s/, "").trim()} ÷ ${item.totalKarung} karung\n`;
+  teks += `${backtikBuka}${formatRupiah(item.totalModal).replace(/^Rp\s/, "").trim()} ÷ ${item.totalKarung}${backtikTutup}\n`;
   
-  teks += `* ${formatRupiah(Math.ceil((item.totalModal / item.totalKarung) / 100) * 100).replace(/^Rp\s/, "").trim()} + ${formatRupiah(item.biayaTambahan).replace(/^Rp\s/, "").trim()}\n`;
+  teks += `${backtikBuka}${formatRupiah(Math.ceil((item.totalModal / item.totalKarung) / 100) * 100).replace(/^Rp\s/, "").trim()} + ${formatRupiah(item.biayaTambahan).replace(/^Rp\s/, "").trim()}${backtikTutup}\n`;
   
-  teks += `* ${formatRupiah(item.rataKarung).replace(/^Rp\s/, "").trim()} ÷ ${item.beratKarung} kg\n`;
+  teks += `${backtikBuka}${formatRupiah(item.rataKarung).replace(/^Rp\s/, "").trim()} ÷ ${item.beratKarung} = ${formatRupiah(item.modalPerKg).replace(/^Rp\s/, "").trim()}${backtikTutup}\n`;
   
-  teks += `* _Modal /kilo_ *${formatRupiah(item.modalPerKg).replace(/^Rp\s/, "").trim()}*\n`;
+  teks += `${backtikBuka}${formatRupiah(item.rataKarung).replace(/^Rp\s/, "").trim()} ÷ ${item.isiLiter ? item.isiLiter : "60"} = ${formatRupiah(item.modalPerLt).replace(/^Rp\s/, "").trim()}${backtikTutup}\n\n`;
   
-  teks += `* ${formatRupiah(item.rataKarung).replace(/^Rp\s/, "").trim()} ÷ ${item.isiLiter ? item.isiLiter : "60"} liter\n`;
+  teks += `# *Modal Karungan*\n`;
   
-  teks += `* _Modal /liter_ *${formatRupiah(item.modalPerLt).replace(/^Rp\s/, "").trim()}*\n\n`;
+  teks += `${backtikBuka}5 kg   =>   ${formatRupiah(Math.ceil(((item.modalPerKg * 5) + 3000) / 100) * 100).replace(/^Rp\s/, "").trim()}${backtikTutup}\n`;
   
-  teks += `*Modal Karungan*\n`;
+  teks += `${backtikBuka}10 kg  =>  ${formatRupiah(Math.ceil(((item.modalPerKg * 10) + 3000) / 100) * 100).replace(/^Rp\s/, "").trim()}${backtikTutup}\n`;
   
-  teks += `* 5 kg    =>  ${formatRupiah(Math.ceil(((item.modalPerKg * 5) + 3000) / 100) * 100).replace(/^Rp\s/, "").trim()}\n`;
+  teks += `${backtikBuka}20 kg  =>  ${formatRupiah(Math.ceil(((item.modalPerKg * 20) + 4000) / 100) * 100).replace(/^Rp\s/, "").trim()}${backtikTutup}\n`;
   
-  teks += `* 10 kg  =>  ${formatRupiah(Math.ceil(((item.modalPerKg * 10) + 3000) / 100) * 100).replace(/^Rp\s/, "").trim()}\n`;
+  teks += `${backtikBuka}25 kg  =>  ${formatRupiah(Math.ceil(((item.modalPerKg * 25) + 5000) / 100) * 100).replace(/^Rp\s/, "").trim()}${backtikTutup}\n`;
   
-  teks += `* 20 kg  =>  ${formatRupiah(Math.ceil(((item.modalPerKg * 20) + 4000) / 100) * 100).replace(/^Rp\s/, "").trim()}\n`;
+  teks += `${backtikBuka}50 kg  =>  ${formatRupiah(Math.ceil(((item.totalModal / item.totalKarung) + item.biayaTambahan) / 100) * 100).replace(/^Rp\s/, "").trim()}${backtikTutup}\n\n`;
   
-  teks += `* 25 kg  =>  ${formatRupiah(Math.ceil(((item.modalPerKg * 25) + 5000) / 100) * 100).replace(/^Rp\s/, "").trim()}\n`;
-  
-  teks += `* 50 kg  =>  ${formatRupiah(Math.ceil(((item.totalModal / item.totalKarung) + item.biayaTambahan) / 100) * 100).replace(/^Rp\s/, "").trim()}\n\n`;
+  teks += `# *Modal Kilo & Liter*\n`;
+  teks += `${backtikBuka}Modal /kilo${backtikTutup} *${formatRupiah(item.modalPerKg).replace(/^Rp\s/, "").trim()}*\n`;
+  teks += `${backtikBuka}Modal /liter${backtikTutup} *${formatRupiah(item.modalPerLt).replace(/^Rp\s/, "").trim()}*\n\n`;
   
   teks += `_Dibuat dan dikirim via *App Kalbe*_\n_https://arnadi86.github.io/app-kalbe/_`;
   
@@ -1900,6 +1902,14 @@ if ("serviceWorker" in navigator) {
           setTimeout(() => resolve(null), 2000);
         });
       }
+      
+      const swAktifKalbe = registrasi.active;
+      const versiAktifKalbe = await ambilVersi(swAktifKalbe);
+      
+      if (versiAktifKalbe) {
+        document.getElementById("versiApp").textContent =
+          versiAktifKalbe.replace("kalbe-v", "");
+      }
 
       // Menawarkan pembaruan
       async function tawarkanPembaruan(swBaru) {
@@ -1933,7 +1943,7 @@ if ("serviceWorker" in navigator) {
 
         const konfirmasi = await alertCustom(
           "Pembaruan Tersedia",
-          "Versi terbaru App Kalbe v1.0.14 sudah tersedia. Apakah Anda ingin memperbarui aplikasi sekarang?",
+          `Versi terbaru App Kalbe ${localStorage.getItem("kalbeVersiDitawarkan").replace("kalbe-", "")} sudah tersedia. Apakah Anda ingin memperbarui aplikasi sekarang?`,
           true,
           "konfirmasi",
           "Perbarui",
