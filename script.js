@@ -367,7 +367,13 @@ menuDropdown.querySelectorAll("button").forEach(button => {
 // ===================================
 
 btnHitungUlang.addEventListener("click", async function() {
-  const oke = await alertCustom("Peringatan", "Jika klik lanjut maka perhitungan saat ini akan kembali ke kondisi awal!", true, "peringatan");
+  const oke = await alertCustom(
+    "Peringatan",
+    "Jika klik [Oke] data perhitungan saat ini akan kembali ke kondisi awal!",
+    true,
+    "peringatan",
+    "Oke"
+  );
   
   if (!oke) return;
   
@@ -381,14 +387,20 @@ btnHitungUlang.addEventListener("click", async function() {
 btnSimpanMixing.addEventListener("click", async function() {
 
   if (!dbMixBers) {
-    alertCustom("Informasi", "Database belum siap.");
+    alertCustom(
+      "Informasi",
+      "Database belum siap."
+    );
     return;
   }
   
   const tujuanMixing = inputTujuanMixing.value.trim();
 
   if (!tujuanMixing) {
-    const oke = await alertCustom("Perhatian", "Nama atau tujuan wajib diisi!", false, "peringatan");
+    const oke = await alertCustom(
+      "Perhatian",
+      "Nama atau tujuan perhitungan wajib diisi!"
+    );
     if (!oke) return;
     inputTujuanMixing.focus();
     return;
@@ -416,7 +428,10 @@ btnSimpanMixing.addEventListener("click", async function() {
     if (!nama || !hargaInput || !jumlahInput ||
         !Number.isFinite(harga) || harga <= 0 ||
         !Number.isFinite(jumlah) || jumlah <= 0) {
-      alertCustom("Perhatian", "Periksa kembali nama, harga, dan jumlah beras.", false, "peringatan");
+      alertCustom(
+        "Perhatian",
+        "Periksa kembali nama, modal, dan jumlah beras."
+      );
       return;
     }
 
@@ -433,7 +448,10 @@ btnSimpanMixing.addEventListener("click", async function() {
   }
 
   if (daftar.length === 0) {
-    alertCustom("Perhatian", "Masukkan data beras terlebih dahulu.");
+    alertCustom(
+      "Perhatian",
+      "Masukkan data beras terlebih dahulu atau klik tombol tambah jenis beras."
+    );
     return;
   }
 
@@ -447,7 +465,7 @@ btnSimpanMixing.addEventListener("click", async function() {
 
     alertCustom(
       "Perhatian",
-      "Pengaturan berat karung, bagi rata liter atau biaya tambahan tidak valid."
+      "Pengaturan berat karung, isi liter per karung atau biaya tambahan tidak valid. Bukan menu klik pengaturan."
     );
     return;
   }
@@ -516,15 +534,21 @@ btnSimpanMixing.addEventListener("click", async function() {
     alertCustom(
       "Berhasil",
       sedangEdit ?
-      "Data hitungan berhasil diperbarui!" :
-      "Data hitungan berhasil disimpan!",
+      "Data hasil perhitungan berhasil diperbarui!" :
+      "Data hasil perhitungan berhasil disimpan!",
       false,
       "berhasil"
     );
   };
 
   transaksi.onerror = function() {
-    alertCustom("Gagal", "Gagal menyimpan data hitungan.", false, "error");
+    alertCustom(
+      "Gagal",
+      "Gagal menyimpan data hasil perhitungan.",
+      false,
+      "error",
+      "Coba Lagi"
+    );
     console.error(transaksi.error);
   };
 
@@ -883,7 +907,13 @@ function tampilkanDetailRiwayat(id) {
             });
           } catch (error) {
             if (error.name !== "AbortError") {
-              alertCustom("Gagal", "Gagal membagikan hasil hitungan.", false, "error");
+              alertCustom(
+                "Gagal",
+                "Gagal membagikan hasil perhitungan.",
+                false,
+                "error",
+                "Coba Lagi"
+              );
               console.error(error);
             }
           }
@@ -899,7 +929,11 @@ function tampilkanDetailRiwayat(id) {
     document.getElementById("btnHapusRiwayat").addEventListener("click", async function() {
   
       const yakin = await alertCustom(
-        "Konfirmasi Hapus", "Apakah kamu yakin ingin menghapus data hitungan ini?", true, "hapus"
+        "Konfirmasi Hapus",
+        "Apakah kamu yakin ingin menghapus data hasil perhitungan ini?",
+        true,
+        "hapus",
+        "Hapus"
       );
   
       if (!yakin) return;
@@ -919,11 +953,22 @@ function tampilkanDetailRiwayat(id) {
         // Perbarui daftar riwayat
         tampilkanRiwayat();
         
-        alertCustom("Berhasil", "Data hitungan berhasil dihapus.", false, "berhasil");
+        alertCustom(
+          "Berhasil",
+          "Data hasil perhitungan berhasil dihapus.",
+          false,
+          "berhasil"
+        );
       };
   
       transaksi.onerror = function() {
-        alertCustom("Gagal", "Gagal menghapus data hitungan.", false, "error");
+        alertCustom(
+          "Gagal",
+          "Gagal menghapus data hasil perhitungan.",
+          false,
+          "error",
+          "Coba Lagi"
+        );
         console.error(transaksi.error);
       };
   
@@ -1091,83 +1136,10 @@ function buatLaporanMixing(item) {
   
   teks += `* 50 kg  =>  ${formatRupiah(Math.ceil(((item.totalModal / item.totalKarung) + item.biayaTambahan) / 100) * 100).replace(/^Rp\s/, "").trim()}\n\n`;
   
-  teks += `_Dibuat dan dikirim oleh_\n_*App Kalbe*_ _https://arnadi86.github.io/app-kalbe/_`;
+  teks += `_Dibuat dan dikirim via *App Kalbe*_\n_https://arnadi86.github.io/app-kalbe/_`;
   
   return teks;
 }
-
-// =================================
-// CUSTOM ALERT APP KALBE
-// =================================
-
-function alertCustom(
-  judul,
-  pesan,
-  konfirmasi = false,
-  jenis = "info",
-  teksTombolOK = null,
-  teksTombolBatal = null
-) {
-
-  return new Promise(resolve => {
-
-    // Simpan fungsi penyelesaian
-    alertSelesai = resolve;
-
-    const ikon = {
-      info: "fa-circle-info",
-      berhasil: "fa-circle-check",
-      peringatan: "fa-triangle-exclamation",
-      error: "fa-circle-xmark",
-      hapus: "fa-trash-can",
-      konfirmasi: "fa-circle-question"
-    };
-
-    alertJudul.textContent = judul;
-    alertPesan.textContent = pesan;
-
-    alertIcon.className = `alert-icon ${jenis}`;
-    alertIcon.innerHTML = `
-      <i class="fa-solid ${ikon[jenis] || ikon.info}"></i>
-    `;
-
-    // Atur tombol
-    btnAlertBatal.style.display = konfirmasi ? "block" : "none";
-
-    btnAlertOK.textContent =
-      teksTombolOK || (konfirmasi ? "Lanjut" : "Mengerti");
-    
-    btnAlertBatal.textContent =
-      teksTombolBatal || "Batal";
-
-    btnAlertOK.style.background =
-      jenis === "hapus" ? "#dc2626" : "#1688c9";
-
-    modalAlert.classList.add("aktif");
-  });
-}
-
-// Tombol OK
-btnAlertOK.addEventListener("click", function() {
-  if (!alertSelesai) return;
-
-  const selesai = alertSelesai;
-  alertSelesai = null;
-
-  modalAlert.classList.remove("aktif");
-  selesai(true);
-});
-
-// Tombol Batal
-btnAlertBatal.addEventListener("click", function() {
-  if (!alertSelesai) return;
-
-  const selesai = alertSelesai;
-  alertSelesai = null;
-
-  modalAlert.classList.remove("aktif");
-  selesai(false);
-});
 
 /* MENJAGA HEADER SAAT KEYBOARD ANDROID MUNCUL */
 
@@ -1554,7 +1526,8 @@ btnBagikanAplikasi.addEventListener("click", async function() {
         "Gagal Membagikan",
         "Maaf, aplikasi tidak dapat dibagikan.",
         false,
-        "error"
+        "error",
+        "Coba Lagi"
       );
     }
   }
@@ -1574,7 +1547,9 @@ btnDukungan.addEventListener("click", async () => {
 
     Terima kasih telah menggunakan App Kalbe dan menjadi bagian dari perjalanan pengembangannya🙏`,
     true,
-    "info"
+    "info",
+    "Kirim Dukungan",
+    "Nanti Saja"
   );
   
   if (!lanjut) return;
@@ -1792,6 +1767,79 @@ document.addEventListener("keydown", function(e) {
   ) {
     e.preventDefault();
   }
+});
+
+// =================================
+// CUSTOM ALERT APP KALBE
+// =================================
+
+function alertCustom(
+  judul,
+  pesan,
+  konfirmasi = false,
+  jenis = "info",
+  teksTombolOK = null,
+  teksTombolBatal = null
+) {
+  
+  return new Promise(resolve => {
+    
+    // Simpan fungsi penyelesaian
+    alertSelesai = resolve;
+    
+    const ikon = {
+      info: "fa-circle-info",
+      berhasil: "fa-circle-check",
+      peringatan: "fa-triangle-exclamation",
+      error: "fa-circle-xmark",
+      hapus: "fa-trash-can",
+      konfirmasi: "fa-circle-question"
+    };
+    
+    alertJudul.textContent = judul;
+    alertPesan.textContent = pesan;
+    
+    alertIcon.className = `alert-icon ${jenis}`;
+    alertIcon.innerHTML = `
+      <i class="fa-solid ${ikon[jenis] || ikon.info}"></i>
+    `;
+    
+    // Atur tombol
+    btnAlertBatal.style.display = konfirmasi ? "block" : "none";
+    
+    btnAlertOK.textContent =
+      teksTombolOK || (konfirmasi ? "Lanjut" : "Mengerti");
+    
+    btnAlertBatal.textContent =
+      teksTombolBatal || "Batal";
+    
+    btnAlertOK.style.background =
+      jenis === "hapus" ? "#dc2626" : "#1688c9";
+    
+    modalAlert.classList.add("aktif");
+  });
+}
+
+// Tombol OK
+btnAlertOK.addEventListener("click", function() {
+  if (!alertSelesai) return;
+  
+  const selesai = alertSelesai;
+  alertSelesai = null;
+  
+  modalAlert.classList.remove("aktif");
+  selesai(true);
+});
+
+// Tombol Batal
+btnAlertBatal.addEventListener("click", function() {
+  if (!alertSelesai) return;
+  
+  const selesai = alertSelesai;
+  alertSelesai = null;
+  
+  modalAlert.classList.remove("aktif");
+  selesai(false);
 });
 
 document.addEventListener("DOMContentLoaded", async function() {
