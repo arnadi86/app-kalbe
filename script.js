@@ -1913,8 +1913,10 @@ document.addEventListener("DOMContentLoaded", function() {
       alertCustom(
         "Bagikan Aplikasi",
         "Tekan tombol Bagikan untuk membagikan App MBer.",
-        false,
-        "info"
+        true,
+        "info",
+        "Bagikan Sekarang",
+        "Nanti"
       ).then(() => {
         btnBagikanAplikasi.click();
       });
@@ -1961,7 +1963,7 @@ if ("serviceWorker" in navigator) {
       
       if (versiAktifKalbe) {
         document.getElementById("versiApp").textContent =
-          versiAktifKalbe.replace("kalbe-v", "");
+          versiAktifKalbe.replace("mber-v", "");
       }
 
       // Menawarkan pembaruan
@@ -1996,7 +1998,7 @@ if ("serviceWorker" in navigator) {
 
         const konfirmasi = await alertCustom(
           "Pembaruan Tersedia",
-          `Versi terbaru App MBer ${localStorage.getItem("kalbeVersiDitawarkan").replace("kalbe-", "")} sudah tersedia. Apakah Anda ingin memperbarui aplikasi sekarang?`,
+          `Versi terbaru App MBer ${localStorage.getItem("kalbeVersiDitawarkan").replace("mber-", "")} sudah tersedia. Apakah Anda ingin memperbarui aplikasi sekarang?`,
           true,
           "konfirmasi",
           "Perbarui",

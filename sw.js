@@ -1,5 +1,5 @@
-const CACHE_NAME = "kalbe-v1.0.24";
-const CACHE_PREFIX = "kalbe-";
+const CACHE_NAME = "mber-v1.0.25";
+const CACHE_PREFIX = "mber-";
 
 const FILES_TO_CACHE = [
   "./",
