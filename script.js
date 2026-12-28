@@ -141,7 +141,7 @@ function tambahBarisBeras(fokusInput = false) {
       >
 
     <button class="btnHapus" type="button">
-      <i class="fa-solid fa-trash"></i>
+      <i class="fa-solid fa-xmark"></i>
     </button>
   `;
 
@@ -290,7 +290,7 @@ function hitungMixing() {
       baris.querySelector(".jumlah-beras").value
     ) || 0;
 
-    if (harga > 0 && jumlah > 0) {
+    if (harga > 600000 && jumlah > 0) {
       totalHarga += harga * jumlah;
       jumlahKarung += jumlah;
     }
@@ -812,7 +812,7 @@ function tampilkanDetailRiwayat(id) {
       </button>
       
         <button type="button" id="btnHapusRiwayat">
-          <i class="fa-solid fa-trash"></i>
+          <i class="fa-solid fa-trash-can"></i>
           Hapus Riwayat
         </button>
       
@@ -896,7 +896,7 @@ function tampilkanDetailRiwayat(id) {
         if (navigator.share) {
           try {
             await navigator.share({
-              title: "Hasil Hitungan App Kalbe",
+              title: "Hasil Hitungan App MBer",
               text: teksLaporan
             });
           } catch (error) {
@@ -1132,7 +1132,7 @@ function buatLaporanMixing(item) {
   teks += `${backtikBuka}Modal /kilo${backtikTutup} *${formatRupiah(item.modalPerKg).replace(/^Rp\s/, "").trim()}*\n`;
   teks += `${backtikBuka}Modal /liter${backtikTutup} *${formatRupiah(item.modalPerLt).replace(/^Rp\s/, "").trim()}*\n\n`;
   
-  teks += `_Dibuat dan dikirim via *App Kalbe*_\n_https://arnadi86.github.io/app-kalbe/_`;
+  teks += `_Dibuat dan dikirim via *App MBer*_\n_https://arnadi86.github.io/app-mber/_`;
   
   return teks;
 }
@@ -1281,7 +1281,7 @@ if (viewportKalbe) {
    NAVIGASI TOMBOL KEMBALI ANDROID
 ================================= */
 
-// Tandai halaman awal App Kalbe
+// Tandai halaman awal App MBer
 history.replaceState(
   { kalbeView: "awal" },
   "",
@@ -1337,7 +1337,7 @@ window.addEventListener("popstate", function(e) {
 
 
 /* =================================
-   INSTAL APLIKASI APP KALBE
+   INSTAL APLIKASI App MBer
 ================================= */
 
 const btnInstal = document.getElementById("btnInstal");
@@ -1369,7 +1369,7 @@ btnInstal.addEventListener("click", async function() {
 
   if (sudahTerinstal()) {
     alertCustom(
-      "App Kalbe Sudah Terpasang",
+      "App MBer Sudah Terpasang",
       "Aplikasi Kalbe sudah tersedia di perangkat Anda.",
       false,
       "info"
@@ -1379,7 +1379,7 @@ btnInstal.addEventListener("click", async function() {
 
   if (deteksiPerangkatIOS()) {
     alertCustom(
-      "Instal App Kalbe di iPhone",
+      "Instal App MBer di iPhone",
       "1. Buka menu Bagikan di Safari.\n\n2. Pilih Tambahkan ke Layar Utama.\n\n3. Aktifkan Buka sebagai App jika tersedia.\n\n4. Tekan Tambahkan.",
       false,
       "info"
@@ -1389,7 +1389,7 @@ btnInstal.addEventListener("click", async function() {
 
   if (!promptInstal) {
     alertCustom(
-      "Instal App Kalbe",
+      "Instal App MBer",
       "Silakan gunakan menu instalasi pada browser Anda.",
       false,
       "info"
@@ -1416,7 +1416,7 @@ window.addEventListener("appinstalled", function() {
 
   alertCustom(
     "Instalasi Berhasil",
-    "App Kalbe berhasil dipasang di perangkat Anda!",
+    "App MBer berhasil dipasang di perangkat Anda!",
     false,
     "berhasil"
   );
@@ -1497,7 +1497,7 @@ btnBagikanAplikasi.addEventListener("click", async function() {
   menuDropdown.classList.remove("aktif");
 
   const dataBagikan = {
-    title: "App Kalbe",
+    title: "App MBer",
     text: "Coba aplikasi Kalbe! Aplikasi praktis untuk menghitung modal beras mudah dan praktis.",
     url: window.location.href
   };
@@ -1533,15 +1533,15 @@ btnBagikanAplikasi.addEventListener("click", async function() {
 btnDukungan.addEventListener("click", async () => {
   const lanjut = await alertCustom(
     "Dukungan Anda",
-    `Dukung Pengembangan App Kalbe❤️
+    `Dukung Pengembangan App MBer❤️
     
-    App Kalbe dibuat untuk membantu Anda menghitung modal beras campuran dengan lebih mudah, praktis, dan efisien.
+    App MBer dibuat untuk membantu Anda menghitung modal beras campuran dengan lebih mudah, praktis, dan efisien.
 
-    Aplikasi ini dapat digunakan secara gratis.Jika App Kalbe bermanfaat dan membantu pekerjaan Anda, Anda dapat memberikan dukungan secara sukarela untuk membantu pengembangan dan pemeliharaan aplikasi ini.
+    Aplikasi ini dapat digunakan secara gratis.Jika App MBer bermanfaat dan membantu pekerjaan Anda, Anda dapat memberikan dukungan secara sukarela untuk membantu pengembangan dan pemeliharaan aplikasi ini.
 
-    Tidak ada kewajiban untuk berdonasi.Dukungan sekecil apa pun sangat berarti dan menjadi penyemangat untuk terus mengembangkan App Kalbe agar semakin baik.
+    Tidak ada kewajiban untuk berdonasi.Dukungan sekecil apa pun sangat berarti dan menjadi penyemangat untuk terus mengembangkan App MBer agar semakin baik.
 
-    Terima kasih telah menggunakan App Kalbe dan menjadi bagian dari perjalanan pengembangannya🙏`,
+    Terima kasih telah menggunakan App MBer dan menjadi bagian dari perjalanan pengembangannya🙏`,
     true,
     "info",
     "Kirim Dukungan",
@@ -1766,7 +1766,7 @@ document.addEventListener("keydown", function(e) {
 });
 
 // =================================
-// CUSTOM ALERT APP KALBE
+// CUSTOM ALERT App MBer
 // =================================
 
 function alertCustom(
@@ -1939,7 +1939,7 @@ if ("serviceWorker" in navigator) {
 
         const konfirmasi = await alertCustom(
           "Pembaruan Tersedia",
-          `Versi terbaru App Kalbe ${localStorage.getItem("kalbeVersiDitawarkan").replace("kalbe-", "")} sudah tersedia. Apakah Anda ingin memperbarui aplikasi sekarang?`,
+          `Versi terbaru App MBer ${localStorage.getItem("kalbeVersiDitawarkan").replace("kalbe-", "")} sudah tersedia. Apakah Anda ingin memperbarui aplikasi sekarang?`,
           true,
           "konfirmasi",
           "Perbarui",
