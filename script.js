@@ -48,7 +48,12 @@ function bukaDatabaseKalbe() {
 }
 
 // Membuka database saat aplikasi dijalankan
-bukaDatabaseKalbe();
+//bukaDatabaseKalbe();
+bukaDatabaseKalbe().then(() => {
+  
+  console.log("Database siap digunakan");
+  
+});
 
 let modeEditRiwayat = false;
 let idRiwayatDiedit = null;
@@ -1890,9 +1895,14 @@ document.addEventListener("DOMContentLoaded", function() {
   
   switch (location.hash) {
     
-    case "#riwayat":
+    /*case "#riwayat":
       document.getElementById("btnRiwayat").click();
-      break;
+      break;*/
+    case "#riwayat":
+    bukaDatabaseKalbe().then(() => {
+      document.getElementById("btnRiwayat").click();
+    });
+    break;
       
     case "#tentang":
       btnTentang.click();

@@ -1,4 +1,4 @@
-const CACHE_NAME = "kalbe-v1.0.19";
+const CACHE_NAME = "kalbe-v1.0.21";
 const CACHE_PREFIX = "kalbe-";
 
 const FILES_TO_CACHE = [
@@ -12,11 +12,17 @@ const FILES_TO_CACHE = [
   "./fonts/webfonts/fa-v4compatibility.woff2",
   "./script.js",
   "./manifest.json",
-  "./og-pw-kalbe.png",
+  "./og-mber.png",
   "./icons/icon-48.png",
   "./icons/icon-96.png",
   "./icons/icon-192.png",
-  "./icons/icon-512.png"
+  "./icons/icon-512.png",
+  "./screenshots/mber-beranda.jpg",
+  "./screenshots/mber-riwayat.jpg",
+  "./screenshots/mber-kalkulator.jpg",
+  "./screenshots/mber-pengaturan.jpg",
+  "./screenshots/mber-detail-atas.jpg",
+  "./screenshots/mber-detail-bawah.jpg",
 ];
 
 // INSTALL
