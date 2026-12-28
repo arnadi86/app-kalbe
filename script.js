@@ -1895,14 +1895,11 @@ document.addEventListener("DOMContentLoaded", function() {
   
   switch (location.hash) {
     
-    /*case "#riwayat":
-      document.getElementById("btnRiwayat").click();
-      break;*/
     case "#riwayat":
-    bukaDatabaseKalbe().then(() => {
-      document.getElementById("btnRiwayat").click();
-    });
-    break;
+      bukaDatabaseKalbe().then(() => {
+        document.getElementById("btnRiwayat").click();
+      });
+      break;
       
     case "#tentang":
       btnTentang.click();
@@ -1913,7 +1910,14 @@ document.addEventListener("DOMContentLoaded", function() {
       break;
       
     case "#bagikan":
-      btnBagikanAplikasi.click();
+      alertCustom(
+        "Bagikan Aplikasi",
+        "Tekan tombol Bagikan untuk membagikan App MBer.",
+        false,
+        "info"
+      ).then(() => {
+        btnBagikanAplikasi.click();
+      });
       break;
       
     case "#dukungan":
