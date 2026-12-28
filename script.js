@@ -1840,6 +1840,17 @@ btnAlertBatal.addEventListener("click", function() {
 
 document.addEventListener("DOMContentLoaded", async function() {
   
+  // Lewati konfirmasi jika aplikasi dibuka melalui shortcut
+  const shortcut = [
+    "#riwayat",
+    "#tentang",
+    "#pengaturan",
+    "#bagikan",
+    "#dukungan"
+  ];
+  
+  if (shortcut.includes(location.hash)) return;
+  
   const terakhirKonfirmasi = Number(
     localStorage.getItem("kalbeKonfirmasiRiwayat") || 0
   );
@@ -1868,6 +1879,38 @@ document.addEventListener("DOMContentLoaded", async function() {
   if (!oke) return;
   
   btnRiwayat.click();
+  
+});
+
+// ===================================
+// JALANKAN SHORTCUT APLIKASI
+// ===================================
+
+document.addEventListener("DOMContentLoaded", function() {
+  
+  switch (location.hash) {
+    
+    case "#riwayat":
+      document.getElementById("btnRiwayat").click();
+      break;
+      
+    case "#tentang":
+      btnTentang.click();
+      break;
+      
+    case "#pengaturan":
+      btnPengaturan.click();
+      break;
+      
+    case "#bagikan":
+      btnBagikanAplikasi.click();
+      break;
+      
+    case "#dukungan":
+      btnDukungan.click();
+      break;
+      
+  }
   
 });
 

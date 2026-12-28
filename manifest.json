@@ -1,16 +1,37 @@
 {
   "id": "./",
-  "name": "App Kalbe - Kalkulator Beras",
-  "short_name": "App Kalbe",
-  "description": "App Kalbe - Aplikasi kalkulator perhitungan modal beras yang praktis, mudah, dan akurat. Data dikelola dan disimpan secara lokal di perangkat.",
+  "name": "App MBer",
+  "short_name": "App MBer",
+  "description": "App MBer - Aplikasi kalkulator perhitungan modal beras yang praktis, mudah, dan akurat. Data dikelola dan disimpan secara lokal di perangkat.",
   "lang": "id-ID",
   "dir": "ltr",
-  "start_url": "./index.html",
+
+  "start_url": "./",
   "scope": "./",
+
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+
   "orientation": "portrait",
-  "background_color": "#ffffff",
+
   "theme_color": "#1688c9",
+  "background_color": "#f4f7fa",
+  
+  "prefer_related_applications": false,
+
+  "categories": [
+    "utilities",
+    "productivity",
+    "finance"
+  ],
+  
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
+
   "icons": [
     {
       "src": "./icons/icon-48.png",
@@ -48,5 +69,119 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  
+"shortcuts": [
+  {
+    "name": "Data Tersimpan",
+    "short_name": "Riwayat",
+    "description": "Lihat data perhitungan yang tersimpan",
+    "url": "./#riwayat",
+    "icons": [
+      {
+        "src": "./icons/icon-48.png",
+        "sizes": "48x48",
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "name": "Bagikan Aplikasi",
+    "short_name": "Bagikan",
+    "description": "Bagikan App MBer",
+    "url": "./#bagikan",
+    "icons": [
+      {
+        "src": "./icons/icon-48.png",
+        "sizes": "48x48",
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "name": "Pengaturan",
+    "short_name": "Pengaturan",
+    "description": "Buka pengaturan App MBer",
+    "url": "./#pengaturan",
+    "icons": [
+      {
+        "src": "./icons/icon-48.png",
+        "sizes": "48x48",
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "name": "Dukungan Anda",
+    "short_name": "Dukungan",
+    "description": "Buka halaman dukungan App MBer",
+    "url": "./#dukungan",
+    "icons": [
+      {
+        "src": "./icons/icon-48.png",
+        "sizes": "48x48",
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "name": "Tentang Aplikasi",
+    "short_name": "Tentang",
+    "description": "Lihat informasi App MBer",
+    "url": "./#tentang",
+    "icons": [
+      {
+        "src": "./icons/icon-48.png",
+        "sizes": "48x48",
+        "type": "image/png"
+      }
+    ]
+  }
+],
+  
+  "screenshots": [
+    {
+      "src": "./screenshots/mber-beranda.jpg",
+      "sizes": "691x1536",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Kalkulator utama App MBer"
+    },
+    {
+      "src": "./screenshots/mber-kalkulator.jpg",
+      "sizes": "691x1536",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Kalkulator tambahan"
+    },
+    {
+      "src": "./screenshots/mber-pengaturan.jpg",
+      "sizes": "691x1536",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Pengaturan aplikasi"
+    },
+    {
+      "src": "./screenshots/mber-riwayat.jpg",
+      "sizes": "691x1536",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Daftar riwayat perhitungan"
+    },
+    {
+      "src": "./screenshots/mber-detail-atas.jpg",
+      "sizes": "691x1536",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Detail data tersimpan"
+    },
+    {
+      "src": "./screenshots/mber-detail-bawah.jpg",
+      "sizes": "691x1536",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Rincian hasil perhitungan"
+    }
   ]
+
 }
